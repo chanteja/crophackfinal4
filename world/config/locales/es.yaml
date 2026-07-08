@@ -1,0 +1,11 @@
+meta: {name: Spanish, rtl: false, decimal: ",", thousands: ".", grouping: western, currency_symbol_pos: before}
+messages:
+  greeting: "Hola {name}"
+  advisory.irrigate: "Riegue hoy: aplique {amount} {unit} de agua."
+  advisory.irrigate_half: "Aplique media dosis de riego hoy."
+  advisory.no_irrigation: "No se necesita riego hoy."
+  advisory.disease_risk: "El riesgo de enfermedad es {level}."
+  advisory.sell: "Buen momento para vender {crop} a {price}."
+  advisory.hold: "Retenga {crop}: los precios están bajos."
+  scheme.available: "Podría ser elegible para: {schemes}."
+  policy.blocked: "Esta acción no está permitida aquí: {reason}."

@@ -1,0 +1,61 @@
+# CropDoctor V17 — Backend Requirements
+# ─────────────────────────────────────
+# Core framework
+fastapi==0.115.5
+slowapi==0.1.9
+pydantic==2.9.2
+pydantic-settings==2.6.1
+python-multipart==0.0.12
+
+# Database
+sqlalchemy[asyncio]==2.0.36
+alembic==1.14.0
+asyncpg==0.30.0
+
+# Cache / Queue
+redis[asyncio]==5.2.1
+celery[redis]==5.4.0
+
+# HTTP
+httpx[http2]==0.28.1
+aiofiles==24.1.0
+
+# Telephony — NEW V17
+twilio==9.3.5
+exotel==0.1.5
+
+# Voice AI — NEW V17
+gtts==2.5.3
+pydub==0.25.1
+
+
+# ML / Vision — NEW V17
+Pillow==11.0.0
+numpy==2.1.3
+
+# AI
+anthropic==0.39.0
+# river==0.21.0       # optional: streaming online models (graceful-degrade if absent)
+
+
+# Storage
+boto3==1.35.74
+cloudinary==1.41.0
+
+# Monitoring — NEW V17
+prometheus-client==0.21.1
+sentry-sdk[fastapi]==2.19.2
+python-json-logger==2.0.7
+
+# Scheduling
+apscheduler==3.10.4
+python-crontab==3.2.0
+
+# Utilities
+python-dotenv==1.0.1
+pytz==2024.2
+humanize==4.11.0
+phonenumbers==8.13.50
+babel==2.16.0
+
+# Development dependencies removed for Vercel production deployment

@@ -1,0 +1,178 @@
+{
+  "region": {
+    "place_name": "Meerut",
+    "region_name": "Uttar Pradesh",
+
+    "land_details": {
+      "soil_type": "alluvial soil, loamy soil",
+      "land_type": "irrigated",
+      "water_availability": "high",
+      "ground_water_reserves": "medium"
+    },
+
+    "climate_profile": {
+      "month": "April 2026",
+      "temperature": {
+        "avg_min": 20,
+        "avg_max": 36
+      },
+      "humidity_range": {
+        "min": 35,
+        "max": 70
+      },
+      "avg_rainfall_mm": 35,
+      "climate_type": "sub-humid"
+    }
+  },
+
+  "prediction_context": {
+    "prediction_date": "2026-04-15",
+    "data_used_range": {
+      "start": "2026-04-01",
+      "end": "2026-04-15"
+    },
+    "prediction_range": {
+      "start": "2026-04-16",
+      "end": "2026-04-30"
+    },
+    "model_type": "time-series forecasting",
+    "method": "trained on April 1–15 → predicts April 16–30"
+  },
+
+  "april_climate_data": {
+    "observed_first_15_days": [
+      { "date": "2026-04-01", "temperature": 27, "humidity": 55, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-02", "temperature": 28, "humidity": 53, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-03", "temperature": 29, "humidity": 50, "condition": "cloudy", "rainfall_mm": 0 },
+      { "date": "2026-04-04", "temperature": 30, "humidity": 48, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-05", "temperature": 31, "humidity": 45, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-06", "temperature": 29, "humidity": 60, "condition": "cloudy", "rainfall_mm": 2 },
+      { "date": "2026-04-07", "temperature": 30, "humidity": 55, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-08", "temperature": 31, "humidity": 50, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-09", "temperature": 28, "humidity": 65, "condition": "rainy", "rainfall_mm": 8 },
+      { "date": "2026-04-10", "temperature": 27, "humidity": 62, "condition": "cloudy", "rainfall_mm": 4 },
+      { "date": "2026-04-11", "temperature": 29, "humidity": 55, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-12", "temperature": 30, "humidity": 50, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-13", "temperature": 29, "humidity": 60, "condition": "cloudy", "rainfall_mm": 3 },
+      { "date": "2026-04-14", "temperature": 31, "humidity": 48, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-15", "temperature": 33, "humidity": 45, "condition": "sunny", "rainfall_mm": 0 }
+    ],
+
+    "predicted_next_15_days": [
+      { "date": "2026-04-16", "predicted_temperature": 33, "predicted_humidity": 48, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.9 },
+      { "date": "2026-04-17", "predicted_temperature": 34, "predicted_humidity": 45, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.9 },
+      { "date": "2026-04-18", "predicted_temperature": 35, "predicted_humidity": 42, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.88 },
+      { "date": "2026-04-19", "predicted_temperature": 36, "predicted_humidity": 40, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.88 },
+      { "date": "2026-04-20", "predicted_temperature": 36, "predicted_humidity": 38, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.87 },
+      { "date": "2026-04-21", "predicted_temperature": 35, "predicted_humidity": 50, "predicted_condition": "cloudy", "predicted_rainfall_mm": 3, "confidence_score": 0.85 },
+      { "date": "2026-04-22", "predicted_temperature": 34, "predicted_humidity": 55, "predicted_condition": "cloudy", "predicted_rainfall_mm": 4, "confidence_score": 0.85 },
+      { "date": "2026-04-23", "predicted_temperature": 32, "predicted_humidity": 65, "predicted_condition": "rainy", "predicted_rainfall_mm": 9, "confidence_score": 0.83 },
+      { "date": "2026-04-24", "predicted_temperature": 31, "predicted_humidity": 70, "predicted_condition": "rainy", "predicted_rainfall_mm": 10, "confidence_score": 0.82 },
+      { "date": "2026-04-25", "predicted_temperature": 30, "predicted_humidity": 72, "predicted_condition": "rainy", "predicted_rainfall_mm": 8, "confidence_score": 0.8 },
+      { "date": "2026-04-26", "predicted_temperature": 31, "predicted_humidity": 68, "predicted_condition": "cloudy", "predicted_rainfall_mm": 4, "confidence_score": 0.82 },
+      { "date": "2026-04-27", "predicted_temperature": 32, "predicted_humidity": 60, "predicted_condition": "cloudy", "predicted_rainfall_mm": 2, "confidence_score": 0.84 },
+      { "date": "2026-04-28", "predicted_temperature": 33, "predicted_humidity": 55, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.86 },
+      { "date": "2026-04-29", "predicted_temperature": 34, "predicted_humidity": 50, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.87 },
+      { "date": "2026-04-30", "predicted_temperature": 35, "predicted_humidity": 45, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.88 }
+    ],
+
+    "future_summary": {
+      "avg_temperature": 33,
+      "avg_humidity": 55,
+      "total_rainfall_mm": 40,
+      "dominant_condition": "sunny"
+    },
+
+    "derived_features": {
+      "temperature_trend": "increasing",
+      "humidity_trend": "stable",
+      "rainfall_pattern": "moderate",
+      "heatwave_risk": "low",
+      "drought_risk": "low"
+    }
+  },
+
+  "reports": {
+    "temperature_report": {
+      "trend": "increasing",
+      "peak_expected": 36
+    },
+    "rain_report": {
+      "expected_total_mm": 40,
+      "rainfall_pattern": "moderate"
+    },
+    "weather_report": {
+      "dominant_condition": "sunny",
+      "extreme_alerts": []
+    },
+    "market_report": {
+      "overall_trend": "bullish",
+      "demand_crops": ["sugarcane", "wheat", "potato"]
+    },
+    "market_locations": [
+      { "market_name": "Meerut Grain Market", "distance_km": 5 },
+      { "market_name": "Modinagar Market", "distance_km": 20 }
+    ]
+  },
+
+  "crops": [
+    {
+      "crop_name": "Sugarcane",
+      "growth_profile": {
+        "season": ["April", "May"],
+        "duration_days": 300,
+        "water_requirement": "high"
+      },
+      "requirements": {
+        "temperature_range": { "min": 20, "max": 35 },
+        "rainfall_requirement_mm": 120,
+        "humidity_range": { "min": 40, "max": 80 },
+        "suitable_soil": ["alluvial soil"],
+        "land_type": ["irrigated"]
+      },
+      "market_data": {
+        "avg_price_per_quintal": 350,
+        "price_trend": "increasing",
+        "expected_boom_month": "October"
+      },
+      "ai_predictions": {
+        "yield_prediction_ton_per_hectare": 75,
+        "risk_level": "low",
+        "recommended": true,
+        "reasoning": "fertile soil and good water availability favor sugarcane",
+        "score": 0.95,
+        "match_factors": {
+          "temperature_match": 0.92,
+          "rainfall_match": 0.85,
+          "humidity_match": 0.9,
+          "soil_match": 1,
+          "water_match": 1,
+          "land_match": 1
+        }
+      }
+    }
+  ],
+
+  "ai_region_insights": {
+    "top_10_best_crops": [
+      { "crop_name": "Sugarcane", "score": 0.95 },
+      { "crop_name": "Wheat", "score": 0.9 },
+      { "crop_name": "Potato", "score": 0.88 }
+    ],
+    "best_crop_for_april": "Sugarcane",
+    "alternative_crops": ["Wheat", "Potato"],
+    "climate_risk_next_15_days": "low",
+    "summary": "Fertile soils and moderate climate strongly support sugarcane and wheat-based systems.",
+    "decision_basis": {
+      "based_on": "predicted_next_15_days",
+      "prediction_date": "2026-04-15",
+      "key_factors": [
+        "temperature trend",
+        "rainfall prediction",
+        "soil compatibility",
+        "water availability",
+        "market demand"
+      ]
+    }
+  }
+}

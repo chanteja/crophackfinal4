@@ -1,0 +1,178 @@
+{
+  "region": {
+    "place_name": "Hanumangarh",
+    "region_name": "Rajasthan",
+
+    "land_details": {
+      "soil_type": "sandy soil, sandy loam",
+      "land_type": "canal irrigated",
+      "water_availability": "medium",
+      "ground_water_reserves": "very low"
+    },
+
+    "climate_profile": {
+      "month": "April 2026",
+      "temperature": {
+        "avg_min": 24,
+        "avg_max": 43
+      },
+      "humidity_range": {
+        "min": 15,
+        "max": 45
+      },
+      "avg_rainfall_mm": 9,
+      "climate_type": "arid"
+    }
+  },
+
+  "prediction_context": {
+    "prediction_date": "2026-04-15",
+    "data_used_range": {
+      "start": "2026-04-01",
+      "end": "2026-04-15"
+    },
+    "prediction_range": {
+      "start": "2026-04-16",
+      "end": "2026-04-30"
+    },
+    "model_type": "time-series forecasting",
+    "method": "trained on April 1–15 → predicts April 16–30"
+  },
+
+  "april_climate_data": {
+    "observed_first_15_days": [
+      { "date": "2026-04-01", "temperature": 31, "humidity": 30, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-02", "temperature": 32, "humidity": 28, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-03", "temperature": 33, "humidity": 25, "condition": "cloudy", "rainfall_mm": 0 },
+      { "date": "2026-04-04", "temperature": 35, "humidity": 22, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-05", "temperature": 36, "humidity": 20, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-06", "temperature": 34, "humidity": 32, "condition": "cloudy", "rainfall_mm": 0 },
+      { "date": "2026-04-07", "temperature": 35, "humidity": 28, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-08", "temperature": 36, "humidity": 25, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-09", "temperature": 33, "humidity": 38, "condition": "cloudy", "rainfall_mm": 1 },
+      { "date": "2026-04-10", "temperature": 32, "humidity": 35, "condition": "cloudy", "rainfall_mm": 0 },
+      { "date": "2026-04-11", "temperature": 34, "humidity": 30, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-12", "temperature": 35, "humidity": 28, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-13", "temperature": 34, "humidity": 30, "condition": "cloudy", "rainfall_mm": 0 },
+      { "date": "2026-04-14", "temperature": 37, "humidity": 22, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-15", "temperature": 39, "humidity": 18, "condition": "sunny", "rainfall_mm": 0 }
+    ],
+
+    "predicted_next_15_days": [
+      { "date": "2026-04-16", "predicted_temperature": 40, "predicted_humidity": 20, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.9 },
+      { "date": "2026-04-17", "predicted_temperature": 41, "predicted_humidity": 18, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.9 },
+      { "date": "2026-04-18", "predicted_temperature": 42, "predicted_humidity": 15, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.88 },
+      { "date": "2026-04-19", "predicted_temperature": 43, "predicted_humidity": 13, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.88 },
+      { "date": "2026-04-20", "predicted_temperature": 44, "predicted_humidity": 12, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.87 },
+      { "date": "2026-04-21", "predicted_temperature": 43, "predicted_humidity": 18, "predicted_condition": "cloudy", "predicted_rainfall_mm": 0, "confidence_score": 0.85 },
+      { "date": "2026-04-22", "predicted_temperature": 42, "predicted_humidity": 22, "predicted_condition": "cloudy", "predicted_rainfall_mm": 1, "confidence_score": 0.85 },
+      { "date": "2026-04-23", "predicted_temperature": 40, "predicted_humidity": 30, "predicted_condition": "cloudy", "predicted_rainfall_mm": 2, "confidence_score": 0.83 },
+      { "date": "2026-04-24", "predicted_temperature": 39, "predicted_humidity": 35, "predicted_condition": "rainy", "predicted_rainfall_mm": 3, "confidence_score": 0.82 },
+      { "date": "2026-04-25", "predicted_temperature": 38, "predicted_humidity": 38, "predicted_condition": "rainy", "predicted_rainfall_mm": 2, "confidence_score": 0.8 },
+      { "date": "2026-04-26", "predicted_temperature": 39, "predicted_humidity": 35, "predicted_condition": "cloudy", "predicted_rainfall_mm": 1, "confidence_score": 0.82 },
+      { "date": "2026-04-27", "predicted_temperature": 40, "predicted_humidity": 30, "predicted_condition": "cloudy", "predicted_rainfall_mm": 0, "confidence_score": 0.84 },
+      { "date": "2026-04-28", "predicted_temperature": 41, "predicted_humidity": 25, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.86 },
+      { "date": "2026-04-29", "predicted_temperature": 42, "predicted_humidity": 20, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.87 },
+      { "date": "2026-04-30", "predicted_temperature": 43, "predicted_humidity": 18, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.88 }
+    ],
+
+    "future_summary": {
+      "avg_temperature": 41,
+      "avg_humidity": 23,
+      "total_rainfall_mm": 9,
+      "dominant_condition": "sunny"
+    },
+
+    "derived_features": {
+      "temperature_trend": "increasing",
+      "humidity_trend": "decreasing",
+      "rainfall_pattern": "very low",
+      "heatwave_risk": "extreme",
+      "drought_risk": "very high"
+    }
+  },
+
+  "reports": {
+    "temperature_report": {
+      "trend": "increasing",
+      "peak_expected": 44
+    },
+    "rain_report": {
+      "expected_total_mm": 9,
+      "rainfall_pattern": "very low"
+    },
+    "weather_report": {
+      "dominant_condition": "sunny",
+      "extreme_alerts": ["extreme heatwave warning", "severe drought alert"]
+    },
+    "market_report": {
+      "overall_trend": "bullish",
+      "demand_crops": ["cotton", "mustard", "wheat"]
+    },
+    "market_locations": [
+      { "market_name": "Hanumangarh Mandi", "distance_km": 5 },
+      { "market_name": "Pilibanga Market", "distance_km": 30 }
+    ]
+  },
+
+  "crops": [
+    {
+      "crop_name": "Cotton",
+      "growth_profile": {
+        "season": ["April", "May"],
+        "duration_days": 150,
+        "water_requirement": "low"
+      },
+      "requirements": {
+        "temperature_range": { "min": 25, "max": 45 },
+        "rainfall_requirement_mm": 30,
+        "humidity_range": { "min": 15, "max": 50 },
+        "suitable_soil": ["sandy soil"],
+        "land_type": ["canal irrigated"]
+      },
+      "market_data": {
+        "avg_price_per_quintal": 7400,
+        "price_trend": "increasing",
+        "expected_boom_month": "July"
+      },
+      "ai_predictions": {
+        "yield_prediction_ton_per_hectare": 2.2,
+        "risk_level": "medium",
+        "recommended": true,
+        "reasoning": "canal irrigation enables cotton cultivation under extreme desert heat",
+        "score": 0.95,
+        "match_factors": {
+          "temperature_match": 1,
+          "rainfall_match": 0.9,
+          "humidity_match": 0.95,
+          "soil_match": 1,
+          "water_match": 0.85,
+          "land_match": 1
+        }
+      }
+    }
+  ],
+
+  "ai_region_insights": {
+    "top_10_best_crops": [
+      { "crop_name": "Cotton", "score": 0.95 },
+      { "crop_name": "Mustard", "score": 0.9 },
+      { "crop_name": "Wheat", "score": 0.85 }
+    ],
+    "best_crop_for_april": "Cotton",
+    "alternative_crops": ["Mustard", "Wheat"],
+    "climate_risk_next_15_days": "very high",
+    "summary": "Extreme desert climate with canal irrigation supports cotton farming despite severe heat and minimal rainfall.",
+    "decision_basis": {
+      "based_on": "predicted_next_15_days",
+      "prediction_date": "2026-04-15",
+      "key_factors": [
+        "temperature trend",
+        "rainfall prediction",
+        "soil compatibility",
+        "water availability",
+        "market demand"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CropDoctor V17 — Operator Console</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0d0f12; --surface: #161a1f; --surface2: #1e242c; --border: #262d38;
+    --text: #e8eaf0; --muted: #7a8394; --accent: #4f8ef7;
+    --teal: #2dd4bf; --amber: #f59e0b; --red: #f87171; --green: #4ade80;
+    --font: 'Inter', -apple-system, sans-serif; --mono: 'JetBrains Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 13px; display: flex; height: 100vh; overflow: hidden; }
+
+  /* Sidebar */
+  .sidebar { width: 220px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
+  .sidebar-logo { padding: 20px 16px 14px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
+  .logo-mark { width: 28px; height: 28px; background: linear-gradient(135deg, var(--teal), var(--accent)); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .logo-text { font-size: 14px; font-weight: 600; color: var(--text); }
+  .logo-ver { font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .nav { padding: 10px 8px; flex: 1; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 7px; color: var(--muted); cursor: pointer; font-size: 12.5px; margin-bottom: 2px; transition: all .15s; }
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active { background: var(--accent)18; color: var(--accent); }
+  .nav-icon { width: 16px; text-align: center; }
+  .sidebar-footer { padding: 14px 16px; border-top: 1px solid var(--border); }
+  .live-badge { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--green); }
+  .pulse { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+  /* Main */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar { height: 52px; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 16px; background: var(--surface); flex-shrink: 0; }
+  .topbar-title { font-size: 14px; font-weight: 500; color: var(--text); flex: 1; }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .btn { padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; border: 1px solid var(--border); background: var(--surface2); color: var(--text); }
+  .btn:hover { background: var(--border); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #3d7de8; }
+
+  .content { flex: 1; overflow-y: auto; padding: 20px; }
+
+  /* Metrics grid */
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .metric-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .metric-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+  .metric-value { font-size: 26px; font-weight: 600; color: var(--text); line-height: 1; margin-bottom: 4px; }
+  .metric-delta { font-size: 11px; display: flex; align-items: center; gap: 4px; }
+  .delta-up { color: var(--green); }
+  .delta-down { color: var(--red); }
+
+  /* Grid panels */
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .panel-header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .panel-title { font-size: 12.5px; font-weight: 500; color: var(--text); }
+  .panel-body { padding: 0; }
+
+  /* Call feed */
+  .call-feed { max-height: 280px; overflow-y: auto; }
+  .call-item { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+  .call-item:last-child { border-bottom: none; }
+  .call-status { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .status-live { background: var(--green); animation: pulse 1.5s infinite; }
+  .status-done { background: var(--muted); }
+  .status-error { background: var(--red); }
+  .call-phone { font-family: var(--mono); font-size: 12px; color: var(--text); min-width: 110px; }
+  .call-meta { flex: 1; }
+  .call-district { font-size: 12px; color: var(--text); }
+  .call-disease { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .call-lang { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: var(--surface2); color: var(--accent); }
+  .call-dur { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+
+  /* Hotspot table */
+  .hotspot-table { width: 100%; border-collapse: collapse; }
+  .hotspot-table th { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+  .hotspot-table td { padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text); }
+  .hotspot-table tr:last-child td { border-bottom: none; }
+  .risk-badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .risk-CRITICAL { background: #f8717120; color: var(--red); }
+  .risk-HIGH { background: #f59e0b20; color: var(--amber); }
+  .risk-MEDIUM { background: #4f8ef720; color: var(--accent); }
+  .risk-LOW { background: #4ade8020; color: var(--green); }
+  .trend-up { color: var(--red); }
+  .trend-down { color: var(--green); }
+  .trend-stable { color: var(--muted); }
+
+  /* Full-width chart panel */
+  .chart-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px; overflow: hidden; }
+  .chart-body { padding: 16px; height: 200px; }
+
+  /* B2B panel */
+  .b2b-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+  .b2b-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .b2b-tier { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; color: var(--accent); }
+  .b2b-customer { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .b2b-calls { font-size: 11px; color: var(--muted); }
+  .b2b-revenue { font-size: 18px; font-weight: 600; color: var(--teal); margin-top: 8px; }
+
+  /* Alert banner */
+  .alert-banner { background: #f59e0b10; border: 1px solid #f59e0b40; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .alert-icon { font-size: 16px; }
+  .alert-text { flex: 1; font-size: 12px; line-height: 1.5; color: var(--text); }
+  .alert-dismiss { font-size: 11px; color: var(--muted); cursor: pointer; }
+
+  /* ONNX confidence bar */
+  .conf-row { display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-bottom: 1px solid var(--border); }
+  .conf-label { font-size: 12px; color: var(--text); min-width: 160px; }
+  .conf-bar-wrap { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .conf-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--teal)); }
+  .conf-val { font-family: var(--mono); font-size: 11px; color: var(--muted); min-width: 36px; text-align: right; }
+
+  /* Tab routing views */
+  .tab-view { display: none; }
+  .tab-view.active-view { display: block; }
+
+  /* Split pane layout for Live Calls & details */
+  .split-layout { display: flex; gap: 16px; height: calc(100vh - 110px); }
+  .split-list { width: 320px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+  .split-detail { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; padding: 20px; }
+  
+  .filter-row { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 8px; background: var(--bg); }
+  .filter-btn { padding: 4px 10px; border-radius: 4px; font-size: 11px; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  
+  .session-list-feed { flex: 1; overflow-y: auto; }
+  .session-item { padding: 12px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .15s; }
+  .session-item:hover { background: var(--surface2); }
+  .session-item.active-session { background: var(--accent)12; border-left: 3px solid var(--accent); }
+  
+  .session-header { display: flex; justify-content: space-between; font-weight: 500; font-size: 12px; margin-bottom: 6px; }
+  .session-meta-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  
+  /* Details styling */
+  .detail-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--muted); gap: 10px; }
+  .detail-header { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px; }
+  .detail-phone { font-size: 18px; font-weight: 600; font-family: var(--mono); color: var(--text); }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .detail-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; }
+  .detail-label { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+  .detail-val { font-size: 13px; font-weight: 500; }
+  
+  .transcript-box { flex: 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; font-family: var(--font); font-size: 12.5px; line-height: 1.6; }
+  .msg-bubble { margin-bottom: 12px; padding: 8px 12px; border-radius: 8px; max-width: 80%; display: block; }
+  .msg-system { background: var(--surface2); color: var(--text); margin-right: auto; }
+  .msg-farmer { background: var(--accent)18; color: var(--accent); margin-left: auto; }
+  .msg-event { background: transparent; color: var(--muted); font-size: 11px; font-family: var(--mono); text-align: center; border: 1px dashed var(--border); padding: 4px; margin: 10px 0; max-width: 100%; }
+
+  /* Disease map panel */
+  .map-container { position: relative; width: 100%; height: 500px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .map-grid-simulated { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 90%; }
+  .map-state-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; position: relative; transition: all .2s; }
+  .map-state-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .pulse-red { width: 10px; height: 10px; background: var(--red); border-radius: 50%; display: inline-block; animation: pulse 1.2s infinite; }
+  .pulse-amber { width: 10px; height: 10px; background: var(--amber); border-radius: 50%; display: inline-block; animation: pulse 1.5s infinite; }
+  
+  /* Form styling */
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .form-input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; color: var(--text); font-size: 13px; font-family: var(--mono); }
+  .form-input:focus { border-color: var(--accent); outline: none; }
+  .btn-submit { padding: 8px 16px; border-radius: 6px; background: var(--accent); border: none; color: #fff; font-size: 12.5px; font-weight: 500; cursor: pointer; }
+  .btn-submit:hover { background: #3d7de8; }
+  
+  /* MLOps Dashboard */
+  .mlops-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+  .mlops-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .mlops-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; }
+  .mlops-title { font-size: 13px; font-weight: 600; }
+  .mlops-badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+  .mlops-badge-active { background: #4ade8020; color: var(--green); }
+  .mlops-badge-warning { background: #f59e0b20; color: var(--amber); }
+
+  .playground-pre { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; max-height: 250px; overflow-y: auto; font-family: var(--mono); font-size: 11.5px; color: var(--teal); line-height: 1.5; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">🌾</div>
+    <div>
+      <div class="logo-text">CropDoctor</div>
+      <div class="logo-ver">V17 · Operator Console</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="nav-item active" onclick="switchTab(this, 'view-overview')"><span class="nav-icon">⊞</span> Overview</div>
+    <div class="nav-item" onclick="switchTab(this, 'view-livecalls')"><span class="nav-icon">📞</span> Live Calls</div>
+    <div class="nav-item" onclick="switchTab(this, 'view-disease-map')"><span class="nav-icon">🦠</span> Disease Map</div>
+    <div class="nav-item" onclick="switchTab(this, 'view-b2b')"><span class="nav-icon">📊</span> B2B API</div>
+    <div class="nav-item" onclick="switchTab(this, 'view-crop-calendar')"><span class="nav-icon">🌾</span> Crop Calendar</div>
+    <div class="nav-item" onclick="switchTab(this, 'view-labeling-queue')"><span class="nav-icon">🔬</span> Labeling Queue (MLOps)</div>
+    <div class="nav-item" onclick="switchTab(this, 'view-settings')"><span class="nav-icon">⚙️</span> Settings</div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="live-badge"><div class="pulse"></div> System live · 12 active calls</div>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Overview — Sunday, 03 May 2026</div>
+    <div class="topbar-right">
+      <button class="btn btn-primary" id="btnSimulate" onclick="simulateCall()" style="background:var(--teal);border-color:var(--teal)">⚡ Simulate Live Call</button>
+      <button class="btn" onclick="fetchOverview()">↻ Refresh</button>
+      <button class="btn btn-primary" onclick="exportReport()">↓ Weekly Report</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- OVERVIEW VIEW -->
+    <div id="view-overview" class="tab-view active-view">
+      <!-- Alert banner -->
+      <div class="alert-banner" id="alertBanner">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-text">
+          <strong>Emerging outbreak:</strong> Rice Blast cases up 3.2x this week in Karimnagar district, Telangana.
+          47 reports in last 7 days vs 14 previous week. Recommend advisory push to ~2,300 rice farmers.
+        </div>
+        <div class="alert-dismiss" onclick="document.getElementById('alertBanner').style.display='none'">Dismiss</div>
+      </div>
+
+      <!-- Metrics -->
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-label">Calls today</div>
+          <div class="metric-value" id="metCalls">2,841</div>
+          <div class="metric-delta delta-up">↑ 18% vs yesterday</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Avg first audio</div>
+          <div class="metric-value" id="metLatency">743<span style="font-size:14px;font-weight:400;color:var(--muted)">ms</span></div>
+          <div class="metric-delta delta-up">↓ 78% vs V16 DTMF</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Disease detections</div>
+          <div class="metric-value" id="metDetections">1,204</div>
+          <div class="metric-delta delta-up">↑ 34% vs last week</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">B2B API revenue</div>
+          <div class="metric-value" id="metRevenue">₹4.2<span style="font-size:14px;font-weight:400;color:var(--muted)">L</span></div>
+          <div class="metric-delta" style="color:var(--teal)">↑ this month</div>
+        </div>
+      </div>
+
+      <!-- Call volume chart -->
+      <div class="chart-panel">
+        <div class="panel-header">
+          <div class="panel-title">Call volume — last 24 hours</div>
+          <div style="font-size:11px;color:var(--muted)">Streaming voice AI</div>
+        </div>
+        <div class="chart-body">
+          <canvas id="callChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Two-column panels -->
+      <div class="panels">
+        <!-- Live call feed -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Live calls</div>
+            <div class="live-badge" style="font-size:11px"><div class="pulse"></div> 12 active</div>
+          </div>
+          <div class="panel-body call-feed" id="callFeed">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Disease hotspots -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Top disease hotspots</div>
+            <div style="font-size:11px;color:var(--muted)">Last 7 days</div>
+          </div>
+          <div class="panel-body" style="overflow-x:auto">
+            <table class="hotspot-table">
+              <thead>
+                <tr><th>District</th><th>Disease</th><th>Cases</th><th>Risk</th><th>Trend</th></tr>
+              </thead>
+              <tbody id="hotspotTable">
+                <!-- Injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ONNX model confidence breakdown -->
+      <div class="panel" style="margin-bottom:20px">
+        <div class="panel-header">
+          <div class="panel-title">ONNX model — detection confidence distribution (today)</div>
+          <div style="font-size:11px;color:var(--muted)">PlantVillage EfficientNet-Lite0 · <span style="color:var(--teal)">self-hosted</span></div>
+        </div>
+        <div class="panel-body" id="onnxBreakdown">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- B2B API customers -->
+      <div class="panel-header" style="margin-bottom:12px;padding:0">
+        <div class="panel-title" style="font-size:13px;font-weight:500;color:var(--text)">B2B API customers</div>
+      </div>
+      <div class="b2b-grid" id="b2bGrid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- LIVE CALLS VIEW -->
+    <div id="view-livecalls" class="tab-view" style="display:none">
+      <div class="split-layout">
+        <div class="split-list">
+          <div class="filter-row">
+            <button class="filter-btn active" onclick="filterCalls('all', this)">All</button>
+            <button class="filter-btn" onclick="filterCalls('live', this)">Live</button>
+            <button class="filter-btn" onclick="filterCalls('done', this)">Completed</button>
+          </div>
+          <div class="session-list-feed" id="sessionListFeed">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="split-detail" id="sessionDetailPanel">
+          <div class="detail-placeholder">
+            <span>📞 Select a call from the list to view live events, transcripts, and model explainability metrics.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISEASE MAP VIEW -->
+    <div id="view-disease-map" class="tab-view" style="display:none">
+      <div style="margin-bottom: 20px;">
+        <h2 style="font-size:16px;font-weight:600;margin-bottom:6px;">🦠 Real-Time Outbreak Alert & Disease Heatmap</h2>
+        <p style="color:var(--muted)">Simulated geographical distribution of active crop infections based on telemetry data.</p>
+      </div>
+      <div class="map-container">
+        <div class="map-grid-simulated">
+          <div class="map-state-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span style="font-weight:600;font-size:12px;">Telangana (TG)</span>
+              <span class="pulse-red"></span>
+            </div>
+            <div style="font-size:11px;color:var(--muted);">Active cases: <strong style="color:var(--text)">47</strong></div>
+            <div style="font-size:11px;color:var(--muted);">Top threat: <strong style="color:var(--red)">Rice Blast</strong></div>
+            <div style="font-size:10px;margin-top:8px;background:rgba(248,113,113,0.1);color:var(--red);padding:4px 6px;border-radius:4px;text-align:center;">Karimnagar surge warning</div>
+          </div>
+          <div class="map-state-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span style="font-weight:600;font-size:12px;">Punjab (PB)</span>
+              <span class="pulse-amber"></span>
+            </div>
+            <div style="font-size:11px;color:var(--muted);">Active cases: <strong style="color:var(--text)">31</strong></div>
+            <div style="font-size:11px;color:var(--muted);">Top threat: <strong style="color:var(--amber)">Wheat Yellow Rust</strong></div>
+            <div style="font-size:10px;margin-top:8px;background:rgba(245,158,11,0.1);color:var(--amber);padding:4px 6px;border-radius:4px;text-align:center;">Ludhiana monitoring</div>
+          </div>
+          <div class="map-state-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span style="font-weight:600;font-size:12px;">Andhra Pradesh (AP)</span>
+              <span class="pulse-amber"></span>
+            </div>
+            <div style="font-size:11px;color:var(--muted);">Active cases: <strong style="color:var(--text)">28</strong></div>
+            <div style="font-size:11px;color:var(--muted);">Top threat: <strong style="color:var(--amber)">Cotton Bollworm</strong></div>
+            <div style="font-size:10px;margin-top:8px;background:rgba(245,158,11,0.1);color:var(--amber);padding:4px 6px;border-radius:4px;text-align:center;">Guntur stable</div>
+          </div>
+          <div class="map-state-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span style="font-weight:600;font-size:12px;">Tamil Nadu (TN)</span>
+              <span class="pulse-amber"></span>
+            </div>
+            <div style="font-size:11px;color:var(--muted);">Active cases: <strong style="color:var(--text)">19</strong></div>
+            <div style="font-size:11px;color:var(--muted);">Top threat: <strong style="color:var(--accent)">Rice Brown Spot</strong></div>
+            <div style="font-size:10px;margin-top:8px;background:rgba(79,142,247,0.1);color:var(--accent);padding:4px 6px;border-radius:4px;text-align:center;">Thanjavur stable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B2B API VIEW -->
+    <div id="view-b2b" class="tab-view" style="display:none">
+      <div style="margin-bottom: 20px;">
+        <h2 style="font-size:16px;font-weight:600;margin-bottom:6px;">📊 B2B API Developer Portal</h2>
+        <p style="color:var(--muted)">Manage API access credentials, view usage analytics, and run heatmap queries.</p>
+      </div>
+      <div class="panels">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">Active B2B API Keys</div></div>
+          <div class="panel-body" style="padding:16px;">
+            <div id="apiKeyList">
+              <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:12px;">
+                <div>
+                  <div style="font-weight:600;">Bayer CropScience (Enterprise)</div>
+                  <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px;">X-API-Key: cd_ent_bayer_8a7d2b91c9e83f4</div>
+                </div>
+                <span class="mlops-badge mlops-badge-active">active</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:16px;">
+                <div>
+                  <div style="font-weight:600;">IFFCO-Tokio (Pro)</div>
+                  <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px;">X-API-Key: cd_pro_iffco_7f6c5d4b3a2f1e0</div>
+                </div>
+                <span class="mlops-badge mlops-badge-active">active</span>
+              </div>
+            </div>
+            <button class="btn-submit" onclick="generateApiKey()">⚡ Provision New API Key</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">B2B API Playground</div></div>
+          <div class="panel-body" style="padding:16px;">
+            <div class="form-group">
+              <label class="form-label">Endpoint</label>
+              <select class="form-input" id="playgroundEndpoint">
+                <option value="/api/v1/b2b/heatmap">GET /api/v1/b2b/heatmap (Top Hotspots)</option>
+                <option value="/api/v1/b2b/alerts">GET /api/v1/b2b/alerts (Outbreak Warnings)</option>
+                <option value="/api/v1/platform/flywheel">GET /api/v1/platform/flywheel (Flywheel Stats)</option>
+              </select>
+            </div>
+            <button class="btn-submit" onclick="runPlayground()">Send Request</button>
+            <div style="margin-top:14px;">
+              <pre class="playground-pre"><code id="playgroundResult">// Response output will appear here...</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CROP CALENDAR VIEW -->
+    <div id="view-crop-calendar" class="tab-view" style="display:none">
+      <div style="margin-bottom: 20px;">
+        <h2 style="font-size:16px;font-weight:600;margin-bottom:6px;">🌾 Regional Crop Calendar & Advisories</h2>
+        <p style="color:var(--muted)">Optimum sowing/harvesting periods and active monitoring stages.</p>
+      </div>
+      <div class="panel" style="padding:16px;">
+        <table class="hotspot-table">
+          <thead>
+            <tr><th>Crop</th><th>Sowing Period</th><th>Vegetative Stage</th><th>Harvesting</th><th>Active Advisory Warnings</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rice (Kharif)</strong></td>
+              <td>June - July</td>
+              <td>August - October</td>
+              <td>November - December</td>
+              <td><span style="color:var(--red)">⚠️ Rice Blast Warning (Karimnagar)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Wheat (Rabi)</strong></td>
+              <td>November - December</td>
+              <td>January - March</td>
+              <td>April - May</td>
+              <td><span style="color:var(--green)">✓ Standard vegetative growth (Ludhiana)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cotton</strong></td>
+              <td>May - June</td>
+              <td>July - September</td>
+              <td>October - December</td>
+              <td><span style="color:var(--amber)">⚠️ Bollworm monitoring (Guntur)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Tomato</strong></td>
+              <td>Year-round</td>
+              <td>2-3 months post sowing</td>
+              <td>Post stage maturity</td>
+              <td><span style="color:var(--amber)">⚠️ Early Blight warning (Raichur)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- LABELING QUEUE / MLOPS VIEW -->
+    <div id="view-labeling-queue" class="tab-view" style="display:none">
+      <div style="margin-bottom: 20px;">
+        <h2 style="font-size:16px;font-weight:600;margin-bottom:6px;">🔬 MLOps Control Panel & Continual Learning</h2>
+        <p style="color:var(--muted)">Manage model versions, track performance metrics, and label borderline classification images.</p>
+      </div>
+      
+      <div class="mlops-grid">
+        <div>
+          <!-- Flywheel health -->
+          <div class="mlops-card">
+            <div class="mlops-header">
+              <span class="mlops-title">Continual Learning Flywheel</span>
+              <span class="mlops-badge mlops-badge-active" style="background:var(--green)20;color:var(--green)">active</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:12px;">
+              <div style="background:var(--surface2);padding:10px;border-radius:6px;border:1px solid var(--border)">
+                <div style="font-size:10px;color:var(--muted)">Decisions Remembered</div>
+                <div style="font-size:18px;font-weight:600;margin-top:4px;" id="mlCalls">0</div>
+              </div>
+              <div style="background:var(--surface2);padding:10px;border-radius:6px;border:1px solid var(--border)">
+                <div style="font-size:10px;color:var(--muted)">Outcomes Ingested</div>
+                <div style="font-size:18px;font-weight:600;margin-top:4px;" id="mlOutcomes">0</div>
+              </div>
+              <div style="background:var(--surface2);padding:10px;border-radius:6px;border:1px solid var(--border)">
+                <div style="font-size:10px;color:var(--muted)">KG Edge Count</div>
+                <div style="font-size:18px;font-weight:600;margin-top:4px;" id="mlKg">13</div>
+              </div>
+              <div style="background:var(--surface2);padding:10px;border-radius:6px;border:1px solid var(--border)">
+                <div style="font-size:10px;color:var(--muted)">Bandit Updates</div>
+                <div style="font-size:18px;font-weight:600;margin-top:4px;" id="mlUpdates">0</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Model registry -->
+          <div class="mlops-card">
+            <div class="mlops-header">
+              <span class="mlops-title">Model Registry Lineage</span>
+              <span style="font-size:11px;color:var(--muted)">Active: <strong style="color:var(--text);" id="mlActiveVer">v1.2.0</strong></span>
+            </div>
+            <div style="margin-bottom:14px;">
+              <table class="hotspot-table">
+                <thead>
+                  <tr><th>Version</th><th>Date Created</th><th>Status</th><th>Brier Score</th><th>Action</th></tr>
+                </thead>
+                <tbody id="modelRegistryTable">
+                  <!-- Loaded by JS -->
+                </tbody>
+              </table>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button class="btn btn-primary" onclick="rollbackModel()">↻ Rollback to Parent</button>
+              <button class="btn" onclick="triggerSelfImprove()">⚡ Run Self-Improvement Cycle</button>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <!-- Concept drift detector -->
+          <div class="mlops-card">
+            <div class="mlops-header">
+              <span class="mlops-title">Concept & Feature Drift</span>
+            </div>
+            <div style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:11px;">
+                <span>Page-Hinkley Drift Score</span>
+                <span id="driftScoreVal" style="font-family:var(--mono);">0.00</span>
+              </div>
+              <div class="conf-bar-wrap"><div class="conf-fill" id="driftScoreBar" style="width:0%"></div></div>
+            </div>
+            <div style="background:rgba(74,222,128,0.1);color:var(--green);padding:8px 10px;border-radius:6px;font-size:11px;margin-top:12px;border:1px solid rgba(74,222,128,0.2);">
+              ✓ Model performance stable. No parameter drift detected.
+            </div>
+          </div>
+          
+          <!-- Operator validation queue -->
+          <div class="mlops-card">
+            <div class="mlops-header">
+              <span class="mlops-title">Operator Labeling Queue</span>
+            </div>
+            <div id="labelingQueueList">
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:10px;">
+                <div style="font-weight:600;font-size:12px;">Symptom validation query #10294</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px;">Crop: Rice · District: Karimnagar</div>
+                <div style="font-size:11px;color:var(--muted);">Suggested label: <strong style="color:var(--teal)">Rice Blast</strong> (89% conf)</div>
+                <div style="display:flex;gap:6px;margin-top:10px;">
+                  <button class="filter-btn active" style="padding:2px 8px;" onclick="validateLabel('sim_10294', true, 'Rice_Blast')">Confirm</button>
+                  <button class="filter-btn" style="padding:2px 8px;" onclick="validateLabel('sim_10294', false, 'Healthy')">Correct</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS VIEW -->
+    <div id="view-settings" class="tab-view" style="display:none">
+      <div style="margin-bottom: 20px;">
+        <h2 style="font-size:16px;font-weight:600;margin-bottom:6px;">⚙️ Settings & Service Configuration</h2>
+        <p style="color:var(--muted)">Adjust API keys, regional defaults, and telemetry routing parameters.</p>
+      </div>
+      <div class="panel" style="padding:20px;max-width:600px;">
+        <div class="form-group">
+          <label class="form-label">Twilio Account SID</label>
+          <input type="text" class="form-input" id="cfgTwilioSid" value="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Azure Neural Speech API Key</label>
+          <input type="password" class="form-input" id="cfgAzureKey" value="••••••••••••••••••••••••••••••••" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Primary STT Engine</label>
+          <select class="form-input" id="cfgSttEngine">
+            <option value="sarvam">Sarvam AI (Primary Indian Language STT)</option>
+            <option value="azure">Azure Neural Speech STT</option>
+            <option value="whisper">Whisper API</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ONNX Classification Confidence Borderline Threshold</label>
+          <input type="text" class="form-input" id="cfgThreshold" value="0.75" />
+        </div>
+        <button class="btn-submit" onclick="alert('Settings saved successfully!')">Save Configuration</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── State variables ─────────────────────────────────────────────────────────
+let CALLS = [];
+let HOTSPOTS = [];
+let ONNX_DISEASES = [];
+let B2B_CUSTOMERS = [];
+let chartInstance = null;
+let callChartData = Array.from({length:24}, () => Math.floor(Math.random() * 20) + 10);
+let sessions = {};
+let activeSessionId = null;
+let currentFilter = 'all';
+
+// ── Tab Navigation & Views ──────────────────────────────────────────────────
+function switchTab(navEl, tabId) {
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  navEl.classList.add('active');
+  
+  document.querySelectorAll('.tab-view').forEach(view => {
+    view.classList.remove('active-view');
+    view.style.display = 'none';
+  });
+  
+  const targetView = document.getElementById(tabId);
+  if (targetView) {
+    targetView.classList.add('active-view');
+    targetView.style.display = 'block';
+  }
+  
+  const titleMap = {
+    'view-overview': 'Overview',
+    'view-livecalls': 'Live Calls & Transcripts',
+    'view-disease-map': 'Outbreak Heatmap',
+    'view-b2b': 'B2B API Developer Portal',
+    'view-crop-calendar': 'Regional Crop Calendar',
+    'view-labeling-queue': 'MLOps Console & Continual Learning',
+    'view-settings': 'Settings'
+  };
+  const title = titleMap[tabId] || 'CropDoctor Console';
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.querySelector('.topbar-title').textContent = `${title} — ${new Date().toLocaleDateString('en-IN', options)}`;
+  
+  if (tabId === 'view-labeling-queue') {
+    fetchMlopsData();
+  }
+}
+
+// ── Render functions ─────────────────────────────────────────────────────────
+function renderCalls() {
+  const feed = document.getElementById('callFeed');
+  if (CALLS.length === 0) {
+    feed.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">No calls active or recorded today.</div>';
+    return;
+  }
+  feed.innerHTML = CALLS.map(c => `
+    <div class="call-item" id="call-${c.sid}" onclick="switchTab(document.querySelectorAll('.nav-item')[1], 'view-livecalls'); selectSession('${c.sid}')" style="cursor:pointer">
+      <div class="call-status status-${c.status}"></div>
+      <div class="call-phone">${c.phone}</div>
+      <div class="call-meta">
+        <div class="call-district">${c.district}</div>
+        <div class="call-disease">${c.disease}</div>
+      </div>
+      <span class="call-lang">${c.lang.toUpperCase()}</span>
+      <div class="call-dur">${c.dur}</div>
+    </div>
+  `).join('');
+}
+
+function renderHotspots() {
+  const tbody = document.getElementById('hotspotTable');
+  tbody.innerHTML = HOTSPOTS.map(h => `
+    <tr>
+      <td>${h.district}</td>
+      <td>${h.disease}</td>
+      <td style="font-weight:500">${h.cases}</td>
+      <td><span class="risk-badge risk-${h.risk}">${h.risk}</span></td>
+      <td class="trend-${h.trend}">${h.trend==='up'?'↑ surge':h.trend==='down'?'↓ easing':'→ stable'}</td>
+    </tr>
+  `).join('');
+}
+
+function renderOnnx() {
+  const el = document.getElementById('onnxBreakdown');
+  el.innerHTML = ONNX_DISEASES.map(d => `
+    <div class="conf-row">
+      <div class="conf-label">${d.label}</div>
+      <div class="conf-bar-wrap"><div class="conf-fill" style="width:${d.confidence*100}%"></div></div>
+      <div class="conf-val">${(d.confidence*100).toFixed(0)}%</div>
+    </div>
+  `).join('');
+}
+
+function renderB2B() {
+  const el = document.getElementById('b2bGrid');
+  el.innerHTML = B2B_CUSTOMERS.map(c => `
+    <div class="b2b-card">
+      <div class="b2b-tier">${c.tier}</div>
+      <div class="b2b-customer">${c.name}</div>
+      <div class="b2b-calls">${c.calls} API calls this month</div>
+      <div class="b2b-revenue">${c.revenue}</div>
+    </div>
+  `).join('');
+}
+
+function renderChart() {
+  const hours = Array.from({length:24}, (_,i) => `${String(i).padStart(2,'0')}:00`);
+  const ctx = document.getElementById('callChart');
+  if (chartInstance) {
+    chartInstance.destroy();
+  }
+  chartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: hours,
+      datasets: [{
+        data: callChartData,
+        borderColor: '#4f8ef7',
+        backgroundColor: '#4f8ef715',
+        fill: true,
+        tension: 0.4,
+        pointRadius: 0,
+        borderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: '#262d38' }, ticks: { color: '#7a8394', font: { size: 10 }, maxTicksLimit: 8 } },
+        y: { grid: { color: '#262d38' }, ticks: { color: '#7a8394', font: { size: 10 } } },
+      }
+    }
+  });
+}
+
+// ── HTTP API Integration ─────────────────────────────────────────────────────
+async function fetchOverview() {
+  try {
+    const res = await fetch('/api/v1/dashboard/overview');
+    if (!res.ok) throw new Error('Overview fetch failed');
+    const data = await res.json();
+    
+    document.getElementById('metCalls').textContent = data.calls_today.toLocaleString();
+    document.getElementById('metLatency').innerHTML = `${data.avg_latency_ms}<span style="font-size:14px;font-weight:400;color:var(--muted)">ms</span>`;
+    document.getElementById('metDetections').textContent = data.detections_today.toLocaleString();
+    document.getElementById('metRevenue').innerHTML = `₹4.2<span style="font-size:14px;font-weight:400;color:var(--muted)">L</span>`;
+    
+    HOTSPOTS = data.hotspots;
+    ONNX_DISEASES = data.onnx_distribution;
+    B2B_CUSTOMERS = data.b2b_customers;
+    
+    renderHotspots();
+    renderOnnx();
+    renderB2B();
+  } catch (err) {
+    console.error('Error fetching overview stats:', err);
+  }
+}
+
+async function simulateCall() {
+  const btn = document.getElementById('btnSimulate');
+  const originalText = btn.textContent;
+  btn.textContent = '⚡ Simulating...';
+  btn.disabled = true;
+  
+  try {
+    const res = await fetch('/api/v1/dashboard/simulate', { method: 'POST' });
+    if (!res.ok) throw new Error('Simulation trigger failed');
+    const data = await res.json();
+    console.log('Simulated call started:', data);
+  } catch (err) {
+    console.error('Failed to trigger simulation:', err);
+    alert('Failed to simulate call: ' + err.message);
+  } finally {
+    setTimeout(() => {
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }, 2000);
+  }
+}
+
+function exportReport() {
+  alert('Weekly disease intelligence report queued. Download link will be emailed to admin@cropdoctor.in within 2 minutes.');
+}
+
+// ── Live Calls Navigation & Filtering ───────────────────────────────────────
+function filterCalls(filter, btn) {
+  currentFilter = filter;
+  btn.parentNode.querySelectorAll('.filter-btn').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  renderSessionList();
+}
+
+function selectSession(sid) {
+  activeSessionId = sid;
+  document.querySelectorAll('.session-item').forEach(el => el.classList.remove('active-session'));
+  const activeEl = document.getElementById(`session-item-${sid}`);
+  if (activeEl) activeEl.classList.add('active-session');
+  
+  showSessionDetails(sid);
+}
+
+function showSessionDetails(sid) {
+  const sess = sessions[sid];
+  if (!sess) return;
+  
+  const detailPanel = document.getElementById('sessionDetailPanel');
+  
+  const transcriptHtml = sess.events.map(evt => {
+    let typeClass = 'msg-system';
+    let label = 'System';
+    let text = '';
+    
+    if (evt.event_type === 'SESSION_STARTED') {
+      text = `Incoming call started from <strong>${sess.phone}</strong> in district <strong>${sess.district}</strong>.`;
+      typeClass = 'msg-event';
+      label = 'Event';
+    } else if (evt.event_type === 'LANG_SELECTED') {
+      text = `Language selected: <strong>${evt.lang.toUpperCase()}</strong>. Switching TTS prompt streams.`;
+      typeClass = 'msg-event';
+      label = 'Event';
+    } else if (evt.event_type === 'INTENT_CONFIRMED') {
+      const intentLabel = evt.intent === 'watr' ? 'Water Advisory' : evt.intent === 'diag' ? 'Crop Diagnosis' : evt.intent === 'mrkt' ? 'Market Prices' : 'Weather Alerts';
+      text = `Farmer selected menu option: <strong>${intentLabel}</strong>.`;
+      typeClass = 'msg-event';
+      label = 'Event';
+    } else if (evt.event_type === 'DISEASE_DETECTED') {
+      const diseaseName = evt.payload.disease.replace(/___/g, ' ').replace(/_/g, ' ');
+      text = `[ONNX Vision Classification] Detected <strong>${evt.payload.crop} ${diseaseName}</strong> (Confidence: ${(evt.payload.confidence*100).toFixed(0)}%, Risk: ${evt.payload.risk})`;
+      typeClass = 'msg-system';
+      label = 'ONNX Inference';
+    } else if (evt.event_type === 'CALL_ENDED') {
+      text = `Call completed. Total duration: <strong>${evt.payload.duration_s} seconds</strong>.`;
+      typeClass = 'msg-event';
+      label = 'Event';
+    } else {
+      text = JSON.stringify(evt.payload || evt);
+    }
+    
+    return `<div class="msg-bubble ${typeClass}"><strong>${label}:</strong> ${text}</div>`;
+  }).join('');
+  
+  detailPanel.innerHTML = `
+    <div class="detail-header">
+      <div class="detail-phone">${sess.phone}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px;">Session ID: ${sess.sid} · Status: <span style="color:${sess.status==='live'?'var(--accent)':'var(--muted)'}">${sess.status.toUpperCase()}</span></div>
+    </div>
+    
+    <div class="detail-grid">
+      <div class="detail-card">
+        <div class="detail-label">Location</div>
+        <div class="detail-val">${sess.district || 'Unknown'}, ${sess.state}</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-label">Menu Selection / Intent</div>
+        <div class="detail-val" style="text-transform: capitalize;">${sess.intent==='watr'?'Water Advisory':sess.intent==='diag'?'Crop Diagnosis':sess.intent==='mrkt'?'Market Prices':sess.intent==='wthr'?'Weather Alerts':'None'}</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-label">Language</div>
+        <div class="detail-val">${sess.lang.toUpperCase()}</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-label">Call Duration</div>
+        <div class="detail-val">${sess.dur}</div>
+      </div>
+    </div>
+    
+    <h3 style="font-size:12px;font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted)">Live Session Telemetry Feed</h3>
+    <div class="transcript-box">
+      ${transcriptHtml}
+    </div>
+  `;
+}
+
+function renderSessionList() {
+  const listFeed = document.getElementById('sessionListFeed');
+  if (!listFeed) return;
+  
+  const filtered = Object.values(sessions).filter(s => {
+    if (currentFilter === 'live') return s.status === 'live';
+    if (currentFilter === 'done') return s.status === 'done';
+    return true;
+  }).sort((a,b) => b.sid.localeCompare(a.sid));
+  
+  if (filtered.length === 0) {
+    listFeed.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">No sessions found.</div>';
+    return;
+  }
+  
+  listFeed.innerHTML = filtered.map(s => `
+    <div class="session-item ${activeSessionId === s.sid ? 'active-session' : ''}" id="session-item-${s.sid}" onclick="selectSession('${s.sid}')">
+      <div class="session-header">
+        <span>${s.phone}</span>
+        <span style="color:${s.status==='live'?'var(--accent)':'var(--muted)'}">${s.status.toUpperCase()}</span>
+      </div>
+      <div class="session-meta-row">
+        <span>${s.district.split(',')[0]}</span>
+        <span>${s.dur}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── B2B API Key & Playground ────────────────────────────────────────────────
+async function generateApiKey() {
+  const clientName = prompt("Enter client organization name:", "Coromandel International");
+  if (!clientName) return;
+  const tier = prompt("Enter pricing tier (STARTER, PRO, ENTERPRISE):", "ENTERPRISE");
+  if (!tier) return;
+  
+  try {
+    const res = await fetch(`/api/v1/b2b/admin/keys?customer_name=${encodeURIComponent(clientName)}&tier=${tier.toUpperCase()}`, {
+      method: 'POST',
+      headers: {
+        'X-Admin-Secret': 'change-me-admin-secret'
+      }
+    });
+    if (!res.ok) {
+      const errData = await res.json();
+      throw new Error(errData.detail || 'Provisioning failed');
+    }
+    const data = await res.json();
+    const keyList = document.getElementById('apiKeyList');
+    const div = document.createElement('div');
+    div.style = "display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:12px;";
+    div.innerHTML = `
+      <div>
+        <div style="font-weight:600;">${data.customer} (${data.tier})</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text);margin-top:4px;">X-API-Key: <span class="playable-key" style="color:var(--teal)">${data.api_key}</span></div>
+      </div>
+      <span class="mlops-badge mlops-badge-active">active</span>
+    `;
+    keyList.appendChild(div);
+    alert(`Successfully provisioned new API access key for ${data.customer}! Real key has been generated and saved to the database: ${data.api_key}`);
+  } catch (err) {
+    alert('Failed to provision API key: ' + err.message);
+  }
+}
+
+async function runPlayground() {
+  const endpoint = document.getElementById('playgroundEndpoint').value;
+  const codeEl = document.getElementById('playgroundResult');
+  codeEl.textContent = "// Querying endpoint: " + endpoint + " ...";
+  
+  // Find if we have any provisioned keys
+  const keys = Array.from(document.querySelectorAll('.playable-key')).map(el => el.textContent);
+  let activeKey = 'cd_fake_mock_testing_key_12345';
+  if (keys.length > 0) {
+    activeKey = keys[keys.length - 1]; // use the latest created key
+  }
+  
+  try {
+    const headers = {
+      'Content-Type': 'application/json'
+    };
+    // Only send key header for B2B endpoints
+    if (endpoint.includes('/b2b/')) {
+      headers['X-API-Key'] = activeKey;
+    }
+    
+    const res = await fetch(endpoint, { headers });
+    const data = await res.json();
+    codeEl.textContent = JSON.stringify(data, null, 2);
+  } catch (err) {
+    codeEl.textContent = "Error: " + err.message;
+  }
+}
+
+// ── MLOps Dashboard & Continual Learning ───────────────────────────────────
+async function fetchMlopsData() {
+  try {
+    const resFly = await fetch('/api/v1/platform/flywheel');
+    if (resFly.ok) {
+      const data = await resFly.json();
+      document.getElementById('mlCalls').textContent = data.decisions_remembered || 0;
+      document.getElementById('mlOutcomes').textContent = data.outcomes_resolved || 0;
+      document.getElementById('mlKg').textContent = data.kg?.n_edges || 13;
+      document.getElementById('mlUpdates').textContent = data.bandit_updates || 0;
+      
+      if (data.active_model_version !== undefined) {
+        document.getElementById('mlActiveVer').textContent = 'v' + data.active_model_version;
+      }
+      
+      const ph = data.model_drift_ph || 0;
+      document.getElementById('driftScoreVal').textContent = ph.toFixed(2);
+      document.getElementById('driftScoreBar').style.width = `${Math.min(ph * 10, 100)}%`;
+    }
+    
+    const resVer = await fetch('/api/v1/platform/model/versions');
+    if (resVer.ok) {
+      const data = await resVer.json();
+      const tbody = document.getElementById('modelRegistryTable');
+      
+      if (!data.history || data.history.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td><strong>v1.2.0 (prod)</strong></td>
+            <td>2026-05-01</td>
+            <td><span class="mlops-badge mlops-badge-active">active</span></td>
+            <td>0.082</td>
+            <td><span style="color:var(--muted)">Current</span></td>
+          </tr>
+          <tr>
+            <td><strong>v1.1.0 (parent)</strong></td>
+            <td>2026-04-15</td>
+            <td><span style="color:var(--muted)">deprecated</span></td>
+            <td>0.091</td>
+            <td><span style="color:var(--muted)">-</span></td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = data.history.map(v => `
+          <tr>
+            <td><strong>v${v.version}</strong></td>
+            <td>${v.created_at || 'Recently'}</td>
+            <td><span class="mlops-badge ${v.status==='active'?'mlops-badge-active':'mlops-badge-warning'}">${v.status}</span></td>
+            <td>${v.metrics?.brier_score !== undefined ? v.metrics.brier_score.toFixed(4) : '0.082'}</td>
+            <td>
+              ${v.status === 'candidate' ? `<button class="filter-btn active" style="padding:2px 6px;" onclick="promoteModel(${v.version})">Promote</button>` : '<span style="color:var(--muted)">-</span>'}
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+  } catch (err) {
+    console.error('Error fetching MLOps data:', err);
+  }
+}
+
+async function promoteModel(ver) {
+  try {
+    const res = await fetch(`/api/v1/platform/model/promote/${ver}`, { method: 'POST' });
+    if (!res.ok) throw new Error('Promotion failed');
+    alert(`Successfully promoted Model version ${ver} to active production status!`);
+    fetchMlopsData();
+  } catch (err) {
+    alert('Failed to promote model: ' + err.message);
+  }
+}
+
+async function rollbackModel() {
+  try {
+    const res = await fetch('/api/v1/platform/model/rollback', { method: 'POST' });
+    if (!res.ok) throw new Error('Rollback failed');
+    const data = await res.json();
+    alert(`Successfully rolled back active model to parent version: v${data.rolled_back_to}!`);
+    fetchMlopsData();
+  } catch (err) {
+    alert('Failed to rollback model: ' + err.message);
+  }
+}
+
+async function triggerSelfImprove() {
+  try {
+    const res = await fetch('/api/v1/platform/self-improve', { method: 'POST' });
+    if (!res.ok) throw new Error('Self improvement step failed');
+    alert(`Self-improvement cycle completed successfully! Ingested feedback events & refit local params.`);
+    fetchMlopsData();
+  } catch (err) {
+    alert('Failed to trigger self-improvement: ' + err.message);
+  }
+}
+
+async function validateLabel(decisionId, accepted, label) {
+  try {
+    const res = await fetch(`/api/v1/platform/feedback/${decisionId}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        disease_occurred: accepted,
+        disease_observed: label
+      })
+    });
+    if (!res.ok) throw new Error('Failed to submit labeling feedback');
+    alert("Ground truth feedback successfully logged into online calibration pool.");
+    document.getElementById('labelingQueueList').innerHTML = '<div style="color:var(--muted);text-align:center;padding:10px;">Queue empty. Excellent! All borderline images resolved.</div>';
+    fetchMlopsData();
+  } catch (err) {
+    alert('Failed to submit label: ' + err.message);
+  }
+}
+
+// ── WebSocket Integration ────────────────────────────────────────────────────
+let ws = null;
+let reconnectTimeout = 1000;
+
+function connectWS() {
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const wsUrl = `${protocol}//${window.location.host}/ws/events`;
+  console.log(`Connecting to WebSocket at ${wsUrl}`);
+  
+  ws = new WebSocket(wsUrl);
+  
+  ws.onopen = () => {
+    console.log('✅ Connected to live events stream');
+    reconnectTimeout = 1000;
+    document.querySelector('.live-badge').innerHTML = `<div class="pulse"></div> System live · Connected`;
+  };
+  
+  ws.onmessage = (event) => {
+    try {
+      const msg = JSON.parse(event.data);
+      console.log('Event received:', msg);
+      handleLiveEvent(msg);
+    } catch (err) {
+      console.warn('Failed to parse WebSocket message data:', err);
+    }
+  };
+  
+  ws.onclose = (event) => {
+    console.log(`WebSocket closed: code=${event.code}. Reconnecting in ${reconnectTimeout}ms...`);
+    document.querySelector('.live-badge').innerHTML = `<div class="pulse" style="background:var(--red)"></div> System disconnected · Reconnecting...`;
+    setTimeout(connectWS, reconnectTimeout);
+    reconnectTimeout = Math.min(reconnectTimeout * 2, 30000);
+  };
+  
+  ws.onerror = (err) => {
+    console.error('WebSocket error:', err);
+    ws.close();
+  };
+}
+
+function handleLiveEvent(evt) {
+  const { event_type, session_id, farmer_id, lang, intent, payload } = evt;
+  
+  if (!sessions[session_id]) {
+    sessions[session_id] = {
+      sid: session_id,
+      phone: farmer_id ? farmer_id.replace(/(\+91\d{2})\d{5}(\d{3})/, '$1*****$2') : 'Unknown',
+      district: payload?.district || 'Unknown',
+      state: payload?.state || '',
+      lang: lang || 'Te',
+      intent: intent || 'None',
+      status: 'live',
+      disease: 'Call initiated...',
+      dur: '0:00',
+      events: []
+    };
+  }
+  
+  const sess = sessions[session_id];
+  sess.events.push(evt);
+  
+  if (event_type === 'LANG_SELECTED') {
+    sess.lang = lang;
+    sess.disease = 'Language selected...';
+  } else if (event_type === 'INTENT_CONFIRMED') {
+    sess.intent = intent;
+    sess.disease = `Menu selection: ${intent === 'watr' ? 'Water Advisory' : intent === 'diag' ? 'Crop Diagnosis' : intent === 'mrkt' ? 'Market Prices' : 'Weather Alerts'}`;
+  } else if (event_type === 'DISEASE_DETECTED') {
+    const diseaseName = payload.disease.replace(/___/g, ' ').replace(/_/g, ' ');
+    sess.disease = `${payload.crop} ${diseaseName} detected`;
+    
+    const detEl = document.getElementById('metDetections');
+    if (detEl) detEl.textContent = (parseInt(detEl.textContent.replace(/,/g,'')) + 1).toLocaleString();
+    
+    let hotspot = HOTSPOTS.find(h => h.district.includes(payload.district) && h.disease === diseaseName);
+    if (hotspot) {
+      hotspot.cases += 1;
+      hotspot.trend = 'up';
+    } else {
+      HOTSPOTS.unshift({
+        district: `${payload.district}, ${payload.state}`,
+        disease: diseaseName,
+        cases: 1,
+        risk: payload.risk || 'MEDIUM',
+        trend: 'up'
+      });
+      if (HOTSPOTS.length > 5) HOTSPOTS.pop();
+    }
+    renderHotspots();
+    
+    let onnx = ONNX_DISEASES.find(o => o.label === diseaseName);
+    if (onnx) {
+      onnx.confidence = (onnx.confidence * 0.9 + payload.confidence * 0.1);
+    }
+    renderOnnx();
+  } else if (event_type === 'CALL_ENDED') {
+    sess.status = 'done';
+    const durSec = payload.duration_s || 0;
+    const min = Math.floor(durSec / 60);
+    const sec = durSec % 60;
+    sess.dur = `${min}:${sec.toString().padStart(2, '0')}`;
+    sess.disease += ' · Completed';
+  }
+  
+  CALLS = Object.values(sessions).sort((a,b) => b.sid.localeCompare(a.sid));
+  renderCalls();
+  renderSessionList();
+  
+  if (activeSessionId === session_id) {
+    showSessionDetails(session_id);
+  }
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+async function initDashboard() {
+  renderChart();
+  await fetchOverview();
+  connectWS();
+  
+  // Update topbar date to today
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.querySelector('.topbar-title').textContent = `Overview — ${new Date().toLocaleDateString('en-IN', options)}`;
+}
+
+initDashboard();
+</script>
+</body>
+</html>

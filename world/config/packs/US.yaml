@@ -1,0 +1,29 @@
+country: {code: US, name: United States, default_language: en, languages: [en, es],
+          currency: USD, timezone: America/Chicago}
+units:
+  area: acre
+  yield: bushel/acre
+  temperature: F
+  rainfall: inch
+climate_zones: [Dfa, Dfb, Cfa, BSk, Csa, BWh]
+crops: [maize, soybean, wheat, cotton, sorghum, barley, potato, tomato]
+price_floors:
+  maize: 4.20        # USD per bushel (reference)
+  soybean: 11.50
+  wheat: 6.50
+schemes:
+  - {id: ARC-PLC, benefit: "USDA revenue/price support"}
+  - {id: Crop-Insurance-RMA, benefit: "Federal crop insurance subsidy"}
+  - {id: EQIP, benefit: "Conservation cost-share"}
+policies:
+  - {id: max_n_watershed, type: limit, variable: nitrogen_kg_ha, max: 250,
+     reason: "Nutrient management plan (watershed)."}
+  - {id: restricted_use_pesticide, type: ban_input, inputs: [paraquat_uncertified],
+     reason: "Restricted-use pesticide — certification required."}
+regional_knowledge:
+  calendars:
+    maize: {main: {sow: April, harvest: October}}
+    soybean: {main: {sow: May, harvest: October}}
+  prevalent_diseases:
+    maize: [Gray Leaf Spot, Northern Corn Leaf Blight]
+    soybean: [Sudden Death Syndrome]

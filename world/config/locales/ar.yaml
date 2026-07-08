@@ -1,0 +1,7 @@
+meta: {name: Arabic, rtl: true, decimal: ".", thousands: ",", grouping: western, currency_symbol_pos: after}
+messages:
+  greeting: "مرحبا {name}"
+  advisory.irrigate: "اسقِ اليوم: أضف {amount} {unit} من الماء."
+  advisory.no_irrigation: "لا حاجة للري اليوم."
+  advisory.disease_risk: "خطر المرض {level}."
+  policy.blocked: "هذا الإجراء غير مسموح هنا: {reason}."

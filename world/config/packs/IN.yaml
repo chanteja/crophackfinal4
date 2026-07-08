@@ -1,0 +1,41 @@
+# Country Pack: India. Adding a country = adding a file like this. No code change.
+country: {code: IN, name: India, default_language: hi, languages: [hi, en, te],
+          currency: INR, timezone: Asia/Kolkata}
+units:
+  area: bigha
+  yield: quintal/hectare
+  temperature: C
+  rainfall: mm
+  overrides:
+    area: {bigha: 2529.3}          # north-India pucca bigha
+climate_zones: [Aw, BSh, BWh, Cwa, Cfa]
+crops: [rice, wheat, cotton, sugarcane, soybean, maize, groundnut, sorghum,
+        pearl_millet, mustard, chickpea, potato, tomato, onion]
+price_floors:                       # MSP-like, local currency per quintal
+  rice: 2300
+  wheat: 2275
+  cotton: 7020
+  sorghum: 3225
+schemes:
+  - {id: PM-KISAN, benefit: "₹6,000/yr income support"}
+  - {id: PMFBY, benefit: "Subsidised crop insurance"}
+  - {id: PMKSY-drip, benefit: "Up to 55% micro-irrigation subsidy"}
+  - {id: Soil-Health-Card, benefit: "Free soil testing"}
+policies:
+  - {id: stubble_burn_ban, type: ban, action: stubble_burning,
+     reason: "Prohibited under NGT air-quality rules."}
+  - {id: nitrogen_cap, type: limit, variable: nitrogen_kg_ha, max: 200,
+     reason: "Nutrient-use / subsidy regulation."}
+  - {id: banned_inputs, type: ban_input, inputs: [monocrotophos, endosulfan],
+     reason: "Banned agrochemicals in India."}
+  - {id: arid_water_restriction, type: restrict, action: irrigation,
+     when: {climate_zone: BWh}, reason: "Groundwater conservation — alternate-day only."}
+regional_knowledge:
+  calendars:
+    rice: {kharif: {sow: June, harvest: November}}
+    wheat: {rabi: {sow: November, harvest: April}}
+  prevalent_diseases:
+    rice: [Blast, Bacterial Leaf Blight]
+    wheat: [Rust]
+  notes:
+    rice: "Transplant with 2-3 cm standing water; drain before harvest."

@@ -1,0 +1,198 @@
+version: "3.9"
+# CropDoctor V17 — Production Docker Compose
+# New: onnx-inference, redis HA, prometheus, grafana, flower
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "50m"
+    max-file: "3"
+
+x-backend-env: &backend-env
+  DATABASE_URL: ${DATABASE_URL}
+  REDIS_URL: redis://:${REDIS_PASSWORD:-cdredis2024}@redis-master:6379/0
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+  SARVAM_API_KEY: ${SARVAM_API_KEY}
+  AZURE_SPEECH_KEY: ${AZURE_SPEECH_KEY}
+  AZURE_SPEECH_REGION: ${AZURE_SPEECH_REGION:-centralindia}
+  TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID}
+  TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN}
+  EXOTEL_API_KEY: ${EXOTEL_API_KEY}
+  EXOTEL_API_TOKEN: ${EXOTEL_API_TOKEN}
+  BASE_URL: ${BASE_URL:-https://api.cropdoctor.in}
+  ONNX_MODEL_PATH: /app/models/plantvillage_efficientnet.onnx
+  ONNX_MODEL_URL: ${ONNX_MODEL_URL}
+  SENTRY_DSN: ${SENTRY_DSN}
+  ADMIN_SECRET: ${ADMIN_SECRET}
+  ENVIRONMENT: ${ENVIRONMENT:-production}
+
+networks:
+  cropdoctor-net:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  redis-data:
+  onnx-models:
+  prometheus-data:
+  grafana-data:
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: cropdoctor
+      POSTGRES_USER: ${POSTGRES_USER:-cdadmin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: [cropdoctor-net]
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cdadmin} -d cropdoctor"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis-master:
+    image: redis:7-alpine
+    restart: always
+    command: redis-server --requirepass ${REDIS_PASSWORD:-cdredis2024} --maxmemory 512mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis-data:/data
+    networks: [cropdoctor-net]
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-cdredis2024}", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: always
+    environment:
+      <<: *backend-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis-master:
+        condition: service_healthy
+    networks: [cropdoctor-net]
+    ports:
+      - "8000:8000"
+    volumes:
+      - onnx-models:/app/models
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  onnx-inference:
+    image: python:3.11-slim
+    restart: always
+    command: >
+      bash -c "pip install -q fastapi uvicorn onnxruntime Pillow numpy httpx &&
+               python -m uvicorn infra.onnx.server:app --host 0.0.0.0 --port 8001"
+    environment:
+      ONNX_MODEL_PATH: /app/models/plantvillage_efficientnet.onnx
+      ONNX_MODEL_URL: ${ONNX_MODEL_URL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-cdredis2024}@redis-master:6379/0
+    ports:
+      - "8001:8001"
+    volumes:
+      - onnx-models:/app/models
+      - .:/app
+    working_dir: /app
+    networks: [cropdoctor-net]
+    logging: *default-logging
+
+  celery-worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: always
+    command: celery -A backend.app.workers.tasks worker --loglevel=info --concurrency=4
+    environment:
+      <<: *backend-env
+    depends_on:
+      redis-master:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    networks: [cropdoctor-net]
+    volumes:
+      - onnx-models:/app/models
+    logging: *default-logging
+
+  celery-beat:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: always
+    command: celery -A backend.app.workers.tasks beat --loglevel=info
+    environment:
+      <<: *backend-env
+    depends_on: [redis-master]
+    networks: [cropdoctor-net]
+    logging: *default-logging
+
+  flower:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: always
+    command: celery -A backend.app.workers.tasks flower --port=5555 --basic_auth=${FLOWER_USER:-admin}:${FLOWER_PASSWORD:-cdflower2024}
+    environment:
+      <<: *backend-env
+    depends_on: [redis-master]
+    networks: [cropdoctor-net]
+    ports:
+      - "5555:5555"
+    logging: *default-logging
+
+  prometheus:
+    image: prom/prometheus:v2.55.0
+    restart: always
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks: [cropdoctor-net]
+    logging: *default-logging
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    restart: always
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-cdgrafana2024}
+      GF_SERVER_ROOT_URL: "%(protocol)s://%(domain)s/grafana/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks: [cropdoctor-net]
+    logging: *default-logging
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infra/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./dashboard.html:/usr/share/nginx/html/index.html:ro
+    depends_on: [backend]
+    networks: [cropdoctor-net]
+    logging: *default-logging

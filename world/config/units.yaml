@@ -1,0 +1,60 @@
+# Unit definitions. Factors convert 1 <unit> → base unit of its dimension.
+# Regional units (bigha, rai, mu, guntha, feddan) live here; a Country Pack may
+# override a region-specific factor (e.g. bigha differs by Indian state).
+area:        # base: m2
+  m2: 1.0
+  hectare: 10000.0
+  acre: 4046.8564
+  bigha: 2529.3          # north-India 'pucca' default; override per state in pack
+  rai: 1600.0            # Thailand
+  mu: 666.6667           # China
+  dunam: 1000.0          # Middle East
+  guntha: 101.17
+  feddan: 4200.833       # Egypt
+  km2: 1000000.0
+mass:        # base: kg
+  kg: 1.0
+  gram: 0.001
+  tonne: 1000.0
+  quintal: 100.0
+  lb: 0.4535924
+  maund: 37.3242         # India
+  us_ton: 907.1847
+  stone: 6.350293
+volume:      # base: litre
+  litre: 1.0
+  ml: 0.001
+  m3: 1000.0
+  us_gallon: 3.785412
+  imp_gallon: 4.546092
+  acre_inch: 102790.15
+length:      # base: mm  (also rainfall depth)
+  mm: 1.0
+  cm: 10.0
+  m: 1000.0
+  inch: 25.4
+  foot: 304.8
+# crop-specific bushel weights (kg per bushel)
+bushel_kg:
+  wheat: 27.2155
+  maize: 25.4012
+  corn: 25.4012
+  soybean: 27.2155
+  rice: 20.4117
+  barley: 21.7724
+  oats: 14.5150
+  sorghum: 25.4012
+  default: 25.4012
+# indicative FX (units per 1 USD); overridable by pack or a live rate feed
+currency_per_usd:
+  USD: 1.0
+  INR: 83.0
+  EUR: 0.92
+  GBP: 0.79
+  BRL: 5.0
+  KES: 130.0
+  NGN: 1500.0
+  IDR: 15800.0
+  CNY: 7.2
+  THB: 36.0
+  EGP: 48.0

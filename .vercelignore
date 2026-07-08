@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.git/
+.gitignore
+.DS_Store
+*.log
+node_modules/
+.venv/
+venv/
+
+# Local secret files — never upload real credentials to Vercel.
+# Configure the same variable names in Vercel Project Settings →
+# Environment Variables instead (see DEPLOYMENT.md).
+.env
+backend/.env
+
+# Non-runtime development, testing, and documentation files
+tests/
+*.md
+Dockerfile
+mock_server.py
+WhatsApp Image*
+

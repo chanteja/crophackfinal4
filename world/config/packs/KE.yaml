@@ -1,0 +1,17 @@
+country: {code: KE, name: Kenya, default_language: sw, languages: [sw, en],
+          currency: KES, timezone: Africa/Nairobi}
+units: {area: acre, yield: bag/acre, temperature: C, rainfall: mm}
+climate_zones: [Aw, BSh, Af]
+crops: [maize, coffee, banana, sorghum, cassava, groundnut]
+price_floors: {maize: 4000}
+schemes:
+  - {id: NAAIAP, benefit: "Input subsidy (fertiliser/seed)"}
+  - {id: KCEP, benefit: "Cereal enhancement e-voucher"}
+policies:
+  - {id: aflatoxin_ban, type: ban_input, inputs: [untreated_maize_storage],
+     reason: "Aflatoxin control regulation."}
+regional_knowledge:
+  calendars:
+    maize: {long_rains: {sow: March, harvest: August}}
+  prevalent_diseases:
+    maize: [Maize Lethal Necrosis]

@@ -1,0 +1,427 @@
+{
+  "version": "1.0",
+  "generated": "2026-04-11",
+  "total_districts": 28,
+  "districts": [
+    {
+      "id": "alappuzha",
+      "place_name": "Alappuzha",
+      "state": "Kerala",
+      "soil_type": "alluvial soil, clayey soil",
+      "climate_type": "humid",
+      "best_crop_april_2026": "Paddy",
+      "top_crops": [
+        "Paddy",
+        "Coconut",
+        "Banana"
+      ],
+      "climate_risk": "low",
+      "file": "Alappuzha.json"
+    },
+    {
+      "id": "amritsar",
+      "place_name": "Amritsar",
+      "state": "Punjab",
+      "soil_type": "alluvial soil, sandy loam",
+      "climate_type": "semi-arid",
+      "best_crop_april_2026": "Wheat",
+      "top_crops": [
+        "Wheat",
+        "Paddy",
+        "Maize"
+      ],
+      "climate_risk": "medium",
+      "file": "Amritsar.json"
+    },
+    {
+      "id": "bareilly",
+      "place_name": "Bareilly",
+      "state": "Uttar Pradesh",
+      "soil_type": "alluvial soil, clay loam",
+      "climate_type": "sub-humid",
+      "best_crop_april_2026": "Sugarcane",
+      "top_crops": [
+        "Sugarcane",
+        "Rice",
+        "Wheat"
+      ],
+      "climate_risk": "very low",
+      "file": "Bareilly.json"
+    },
+    {
+      "id": "belagavi",
+      "place_name": "Belagavi",
+      "state": "Karnataka",
+      "soil_type": "red loamy soil, black soil",
+      "climate_type": "tropical",
+      "best_crop_april_2026": "Sugarcane",
+      "top_crops": [
+        "Sugarcane",
+        "Paddy",
+        "Maize"
+      ],
+      "climate_risk": "low",
+      "file": "Belagavi.json"
+    },
+    {
+      "id": "erode",
+      "place_name": "Erode",
+      "state": "Tamil Nadu",
+      "soil_type": "red loamy soil, alluvial soil",
+      "climate_type": "semi-arid",
+      "best_crop_april_2026": "Turmeric",
+      "top_crops": [
+        "Turmeric",
+        "Banana",
+        "Cotton"
+      ],
+      "climate_risk": "medium",
+      "file": "Erode.json"
+    },
+    {
+      "id": "gwalior",
+      "place_name": "Gwalior",
+      "state": "Madhya Pradesh",
+      "soil_type": "alluvial soil, black soil",
+      "climate_type": "semi-arid",
+      "best_crop_april_2026": "Mustard",
+      "top_crops": [
+        "Mustard",
+        "Wheat",
+        "Pulses"
+      ],
+      "climate_risk": "medium",
+      "file": "Gwalior.json"
+    },
+    {
+      "id": "hanumangarh",
+      "place_name": "Hanumangarh",
+      "state": "Rajasthan",
+      "soil_type": "sandy soil, sandy loam",
+      "climate_type": "arid",
+      "best_crop_april_2026": "Cotton",
+      "top_crops": [
+        "Cotton",
+        "Mustard",
+        "Wheat"
+      ],
+      "climate_risk": "very high",
+      "file": "Hanumangarh.json"
+    },
+    {
+      "id": "hisar",
+      "place_name": "Hisar",
+      "state": "Haryana",
+      "soil_type": "sandy loam, alluvial soil",
+      "climate_type": "semi-arid",
+      "best_crop_april_2026": "Cotton",
+      "top_crops": [
+        "Cotton",
+        "Bajra",
+        "Wheat"
+      ],
+      "climate_risk": "high",
+      "file": "Hisar.json"
+    },
+    {
+      "id": "indore",
+      "place_name": "Indore",
+      "state": "Madhya Pradesh",
+      "soil_type": "black soil (regur), clay loam",
+      "climate_type": "semi-arid",
+      "best_crop_april_2026": "Soybean",
+      "top_crops": [
+        "Soybean",
+        "Wheat",
+        "Onion"
+      ],
+      "climate_risk": "medium",
+      "file": "Indore.json"
+    },
+    {
+      "id": "jorhat",
+      "place_name": "Jorhat",
+      "state": "Assam",
+      "soil_type": "alluvial soil, loamy soil",
+      "climate_type": "humid",
+      "best_crop_april_2026": "Tea",
+      "top_crops": [
+        "Tea",
+        "Paddy",
+        "Mustard"
+      ],
+      "climate_risk": "low",
+      "file": "Jorhat.json"
+    },
+    {
+      "id": "karimnagar",
+      "place_name": "Karimnagar",
+      "state": "Telangana",
+      "soil_type": "black cotton soil, red sandy loam",
+      "climate_type": "semi-arid",
+      "best_crop_april_2026": "Cotton",
+      "top_crops": [
+        "Cotton",
+        "Paddy",
+        "Maize"
+      ],
+      "climate_risk": "high",
+      "file": "Karimnagar.json"
+    },
+    {
+      "id": "karnal",
+      "place_name": "Karnal",
+      "state": "Haryana",
+      "soil_type": "alluvial soil, clay loam",
+      "climate_type": "semi-arid",
+      "best_crop_april_2026": "Wheat",
+      "top_crops": [
+        "Wheat",
+        "Paddy",
+        "Basmati Rice"
+      ],
+      "climate_risk": "medium",
+      "file": "Karnal.json"
+    },
+    {
+      "id": "lakhimpur_kheri",
+      "place_name": "Lakhimpur Kheri",
+      "state": "Uttar Pradesh",
+      "soil_type": "alluvial soil, silty loam",
+      "climate_type": "humid-subtropical",
+      "best_crop_april_2026": "Sugarcane",
+      "top_crops": [
+        "Sugarcane",
+        "Rice",
+        "Wheat"
+      ],
+      "climate_risk": "very low",
+      "file": "Lakhimpur Kheri.json"
+    },
+    {
+      "id": "ludhiana",
+      "place_name": "Ludhiana",
+      "state": "Punjab",
+      "soil_type": "alluvial soil, loamy soil",
+      "climate_type": "semi-arid",
+      "best_crop_april_2026": "Wheat",
+      "top_crops": [
+        "Wheat",
+        "Paddy",
+        "Mustard"
+      ],
+      "climate_risk": "medium",
+      "file": "Ludhiana.json"
+    },
+    {
+      "id": "meerut",
+      "place_name": "Meerut",
+      "state": "Uttar Pradesh",
+      "soil_type": "alluvial soil, loamy soil",
+      "climate_type": "sub-humid",
+      "best_crop_april_2026": "Sugarcane",
+      "top_crops": [
+        "Sugarcane",
+        "Wheat",
+        "Potato"
+      ],
+      "climate_risk": "low",
+      "file": "Meerut.json"
+    },
+    {
+      "id": "nagaon",
+      "place_name": "Nagaon",
+      "state": "Assam",
+      "soil_type": "alluvial soil, clay loam",
+      "climate_type": "humid",
+      "best_crop_april_2026": "Paddy",
+      "top_crops": [
+        "Paddy",
+        "Mustard",
+        "Jute"
+      ],
+      "climate_risk": "low",
+      "file": "Nagaon.json"
+    },
+    {
+      "id": "palakkad",
+      "place_name": "Palakkad",
+      "state": "Kerala",
+      "soil_type": "laterite soil, alluvial soil",
+      "climate_type": "tropical",
+      "best_crop_april_2026": "Paddy",
+      "top_crops": [
+        "Paddy",
+        "Coconut",
+        "Banana"
+      ],
+      "climate_risk": "low",
+      "file": "Palakkad.json"
+    },
+    {
+      "id": "patiala",
+      "place_name": "Patiala",
+      "state": "Punjab",
+      "soil_type": "alluvial soil, loamy soil",
+      "climate_type": "semi-arid",
+      "best_crop_april_2026": "Wheat",
+      "top_crops": [
+        "Wheat",
+        "Paddy",
+        "Maize"
+      ],
+      "climate_risk": "medium",
+      "file": "Patiala.json"
+    },
+    {
+      "id": "raichur",
+      "place_name": "Raichur",
+      "state": "Karnataka",
+      "soil_type": "black cotton soil, alluvial soil",
+      "climate_type": "semi-arid",
+      "best_crop_april_2026": "Cotton",
+      "top_crops": [
+        "Cotton",
+        "Red Gram",
+        "Paddy"
+      ],
+      "climate_risk": "very high",
+      "file": "Raichur.json"
+    },
+    {
+      "id": "sirsa",
+      "place_name": "Sirsa",
+      "state": "Haryana",
+      "soil_type": "sandy soil, sandy loam",
+      "climate_type": "arid",
+      "best_crop_april_2026": "Cotton",
+      "top_crops": [
+        "Cotton",
+        "Bajra",
+        "Mustard"
+      ],
+      "climate_risk": "very high",
+      "file": "Sirsa.json"
+    },
+    {
+      "id": "sri_ganganagar",
+      "place_name": "Sri Ganganagar",
+      "state": "Rajasthan",
+      "soil_type": "sandy soil, sandy loam",
+      "climate_type": "arid",
+      "best_crop_april_2026": "Cotton",
+      "top_crops": [
+        "Cotton",
+        "Mustard",
+        "Wheat"
+      ],
+      "climate_risk": "very high",
+      "file": "Sri Ganganagar.json"
+    },
+    {
+      "id": "thanjavur",
+      "place_name": "Thanjavur",
+      "state": "Tamil Nadu",
+      "soil_type": "alluvial soil, clay loam",
+      "climate_type": "tropical",
+      "best_crop_april_2026": "Paddy",
+      "top_crops": [
+        "Paddy",
+        "Sugarcane",
+        "Banana"
+      ],
+      "climate_risk": "low",
+      "file": "Thanjavur.json"
+    },
+    {
+      "id": "ujjain",
+      "place_name": "Ujjain",
+      "state": "Madhya Pradesh",
+      "soil_type": "black soil (regur), clay loam",
+      "climate_type": "semi-arid",
+      "best_crop_april_2026": "Soybean",
+      "top_crops": [
+        "Soybean",
+        "Wheat",
+        "Chickpea"
+      ],
+      "climate_risk": "medium",
+      "file": "Ujjain.json"
+    },
+    {
+      "id": "warangal",
+      "place_name": "Warangal",
+      "state": "Telangana",
+      "soil_type": "red sandy loam, black cotton soil",
+      "climate_type": "semi-arid",
+      "best_crop_april_2026": "Cotton",
+      "top_crops": [
+        "Cotton",
+        "Maize",
+        "Red Gram"
+      ],
+      "climate_risk": "high",
+      "file": "Warangal.json"
+    },
+    {
+      "id": "west_garo_hills",
+      "place_name": "West Garo Hills",
+      "state": "Meghalaya",
+      "soil_type": "loamy soil, lateritic soil",
+      "climate_type": "humid",
+      "best_crop_april_2026": "Maize",
+      "top_crops": [
+        "Maize",
+        "Paddy",
+        "Ginger"
+      ],
+      "climate_risk": "low",
+      "file": "West Garo Hills.json"
+    },
+    {
+      "id": "west_tripura",
+      "place_name": "West Tripura",
+      "state": "Tripura",
+      "soil_type": "lateritic soil, loamy soil",
+      "climate_type": "humid",
+      "best_crop_april_2026": "Paddy",
+      "top_crops": [
+        "Paddy",
+        "Rubber",
+        "Pineapple"
+      ],
+      "climate_risk": "low",
+      "file": "West Tripura.json"
+    },
+    {
+      "id": "guntur",
+      "place_name": "Guntur",
+      "state": "Andhra Pradesh",
+      "soil_type": "black cotton soil, red loamy soil",
+      "climate_type": "tropical",
+      "best_crop_april_2026": "Chilli",
+      "top_crops": [
+        "Chilli",
+        "Cotton",
+        "Maize"
+      ],
+      "climate_risk": "high",
+      "file": "guntur.json"
+    },
+    {
+      "id": "westgodavari",
+      "place_name": "West Godavari",
+      "state": "Andhra Pradesh",
+      "soil_type": "alluvial soil, clay loam",
+      "climate_type": "humid",
+      "best_crop_april_2026": "Paddy",
+      "top_crops": [
+        "Paddy",
+        "Banana",
+        "Coconut"
+      ],
+      "climate_risk": "low",
+      "file": "westgodavari.json"
+    }
+  ]
+}

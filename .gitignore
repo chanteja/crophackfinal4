@@ -1,0 +1,43 @@
+# ─── Secrets (NEVER commit) ──────────────────────────────────
+backend/.env
+.env
+*.key
+*.pem
+*.p12
+
+# ─── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.so
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# ─── Logs ────────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── Node / Frontend ─────────────────────────────────────────
+node_modules/
+.next/
+out/
+frontend/.env.local
+frontend/.env.production
+
+# ─── Docker ──────────────────────────────────────────────────
+*.override.yml
+
+# ─── IDE ─────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store

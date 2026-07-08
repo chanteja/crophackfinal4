@@ -1,0 +1,21 @@
+# Climate Ontology — Köppen–Geiger zones with agronomic implications.
+# regions map is a coarse default; a Country Pack can override/extend it.
+climates:
+  Af:  {name: Tropical rainforest, growing_season_months: 12, et0_mm_day: [3.5, 5.5], rainfall: year_round, frost_risk: none}
+  Am:  {name: Tropical monsoon, growing_season_months: 12, et0_mm_day: [4, 6], rainfall: monsoonal, frost_risk: none}
+  Aw:  {name: Tropical savanna, growing_season_months: 10, et0_mm_day: [4.5, 7], rainfall: summer_wet, frost_risk: none}
+  BWh: {name: Hot desert, growing_season_months: 6, et0_mm_day: [6, 10], rainfall: arid, frost_risk: low, irrigation_dependent: true}
+  BSh: {name: Hot semi-arid, growing_season_months: 8, et0_mm_day: [5, 8], rainfall: low_summer, frost_risk: low, irrigation_dependent: true}
+  BSk: {name: Cold semi-arid, growing_season_months: 6, et0_mm_day: [4, 7], rainfall: low, frost_risk: moderate}
+  Csa: {name: Mediterranean hot summer, growing_season_months: 8, et0_mm_day: [4, 7], rainfall: winter_wet, frost_risk: low}
+  Cwa: {name: Humid subtropical dry winter, growing_season_months: 10, et0_mm_day: [4, 6.5], rainfall: summer_wet, frost_risk: low}
+  Cfa: {name: Humid subtropical, growing_season_months: 9, et0_mm_day: [3.5, 6], rainfall: year_round, frost_risk: moderate}
+  Cfb: {name: Temperate oceanic, growing_season_months: 7, et0_mm_day: [2.5, 4.5], rainfall: year_round, frost_risk: moderate}
+  Dfa: {name: Humid continental hot summer, growing_season_months: 6, et0_mm_day: [3, 5.5], rainfall: year_round, frost_risk: high}
+  Dfb: {name: Humid continental warm summer, growing_season_months: 5, et0_mm_day: [2.5, 5], rainfall: year_round, frost_risk: high}
+  ET:  {name: Tundra, growing_season_months: 2, et0_mm_day: [1, 3], rainfall: low, frost_risk: severe}
+regions:
+  IN: [Aw, BSh, BWh, Cwa, Cfa]
+  US: [Dfa, Dfb, Cfa, BSk, Csa, BWh]
+  BR: [Af, Am, Aw, Cfa]
+  KE: [Aw, BSh, Af]

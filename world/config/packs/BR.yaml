@@ -1,0 +1,19 @@
+country: {code: BR, name: Brazil, default_language: pt, languages: [pt, es],
+          currency: BRL, timezone: America/Sao_Paulo}
+units: {area: hectare, yield: tonne/hectare, temperature: C, rainfall: mm}
+climate_zones: [Af, Am, Aw, Cfa]
+crops: [soybean, maize, sugarcane, cotton, coffee, rice, banana]
+price_floors: {soybean: 130, maize: 60}
+schemes:
+  - {id: PRONAF, benefit: "Family-farming credit line"}
+  - {id: PROAGRO, benefit: "Rural activity guarantee (insurance)"}
+policies:
+  - {id: forest_code, type: ban, action: illegal_clearing,
+     reason: "Native vegetation protected under the Forest Code."}
+  - {id: n_limit, type: limit, variable: nitrogen_kg_ha, max: 220,
+     reason: "State nutrient guidance."}
+regional_knowledge:
+  calendars:
+    soybean: {safra: {sow: October, harvest: February}}
+  prevalent_diseases:
+    soybean: [Asian Soybean Rust]

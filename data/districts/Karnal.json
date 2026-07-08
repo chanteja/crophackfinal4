@@ -1,0 +1,178 @@
+{
+  "region": {
+    "place_name": "Karnal",
+    "region_name": "Haryana",
+
+    "land_details": {
+      "soil_type": "alluvial soil, clay loam",
+      "land_type": "irrigated",
+      "water_availability": "medium",
+      "ground_water_reserves": "low"
+    },
+
+    "climate_profile": {
+      "month": "April 2026",
+      "temperature": {
+        "avg_min": 20,
+        "avg_max": 37
+      },
+      "humidity_range": {
+        "min": 35,
+        "max": 65
+      },
+      "avg_rainfall_mm": 30,
+      "climate_type": "semi-arid"
+    }
+  },
+
+  "prediction_context": {
+    "prediction_date": "2026-04-15",
+    "data_used_range": {
+      "start": "2026-04-01",
+      "end": "2026-04-15"
+    },
+    "prediction_range": {
+      "start": "2026-04-16",
+      "end": "2026-04-30"
+    },
+    "model_type": "time-series forecasting",
+    "method": "trained on April 1–15 → predicts April 16–30"
+  },
+
+  "april_climate_data": {
+    "observed_first_15_days": [
+      { "date": "2026-04-01", "temperature": 28, "humidity": 52, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-02", "temperature": 29, "humidity": 50, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-03", "temperature": 30, "humidity": 48, "condition": "cloudy", "rainfall_mm": 0 },
+      { "date": "2026-04-04", "temperature": 31, "humidity": 45, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-05", "temperature": 32, "humidity": 42, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-06", "temperature": 30, "humidity": 55, "condition": "cloudy", "rainfall_mm": 1 },
+      { "date": "2026-04-07", "temperature": 31, "humidity": 50, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-08", "temperature": 32, "humidity": 48, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-09", "temperature": 29, "humidity": 60, "condition": "rainy", "rainfall_mm": 6 },
+      { "date": "2026-04-10", "temperature": 28, "humidity": 58, "condition": "cloudy", "rainfall_mm": 3 },
+      { "date": "2026-04-11", "temperature": 30, "humidity": 52, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-12", "temperature": 31, "humidity": 48, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-13", "temperature": 30, "humidity": 55, "condition": "cloudy", "rainfall_mm": 2 },
+      { "date": "2026-04-14", "temperature": 32, "humidity": 45, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-15", "temperature": 34, "humidity": 40, "condition": "sunny", "rainfall_mm": 0 }
+    ],
+
+    "predicted_next_15_days": [
+      { "date": "2026-04-16", "predicted_temperature": 34, "predicted_humidity": 42, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.9 },
+      { "date": "2026-04-17", "predicted_temperature": 35, "predicted_humidity": 40, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.9 },
+      { "date": "2026-04-18", "predicted_temperature": 36, "predicted_humidity": 38, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.88 },
+      { "date": "2026-04-19", "predicted_temperature": 37, "predicted_humidity": 35, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.88 },
+      { "date": "2026-04-20", "predicted_temperature": 38, "predicted_humidity": 33, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.87 },
+      { "date": "2026-04-21", "predicted_temperature": 37, "predicted_humidity": 40, "predicted_condition": "cloudy", "predicted_rainfall_mm": 2, "confidence_score": 0.85 },
+      { "date": "2026-04-22", "predicted_temperature": 36, "predicted_humidity": 45, "predicted_condition": "cloudy", "predicted_rainfall_mm": 3, "confidence_score": 0.85 },
+      { "date": "2026-04-23", "predicted_temperature": 34, "predicted_humidity": 55, "predicted_condition": "rainy", "predicted_rainfall_mm": 7, "confidence_score": 0.83 },
+      { "date": "2026-04-24", "predicted_temperature": 33, "predicted_humidity": 60, "predicted_condition": "rainy", "predicted_rainfall_mm": 9, "confidence_score": 0.82 },
+      { "date": "2026-04-25", "predicted_temperature": 32, "predicted_humidity": 65, "predicted_condition": "rainy", "predicted_rainfall_mm": 8, "confidence_score": 0.8 },
+      { "date": "2026-04-26", "predicted_temperature": 33, "predicted_humidity": 60, "predicted_condition": "cloudy", "predicted_rainfall_mm": 3, "confidence_score": 0.82 },
+      { "date": "2026-04-27", "predicted_temperature": 34, "predicted_humidity": 55, "predicted_condition": "cloudy", "predicted_rainfall_mm": 2, "confidence_score": 0.84 },
+      { "date": "2026-04-28", "predicted_temperature": 35, "predicted_humidity": 50, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.86 },
+      { "date": "2026-04-29", "predicted_temperature": 36, "predicted_humidity": 45, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.87 },
+      { "date": "2026-04-30", "predicted_temperature": 37, "predicted_humidity": 40, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.88 }
+    ],
+
+    "future_summary": {
+      "avg_temperature": 35,
+      "avg_humidity": 45,
+      "total_rainfall_mm": 34,
+      "dominant_condition": "sunny"
+    },
+
+    "derived_features": {
+      "temperature_trend": "increasing",
+      "humidity_trend": "stable",
+      "rainfall_pattern": "sporadic",
+      "heatwave_risk": "medium",
+      "drought_risk": "medium"
+    }
+  },
+
+  "reports": {
+    "temperature_report": {
+      "trend": "increasing",
+      "peak_expected": 38
+    },
+    "rain_report": {
+      "expected_total_mm": 34,
+      "rainfall_pattern": "low"
+    },
+    "weather_report": {
+      "dominant_condition": "sunny",
+      "extreme_alerts": ["heat stress advisory"]
+    },
+    "market_report": {
+      "overall_trend": "stable",
+      "demand_crops": ["wheat", "paddy", "basmati rice"]
+    },
+    "market_locations": [
+      { "market_name": "Karnal Grain Market", "distance_km": 5 },
+      { "market_name": "Panipat Market", "distance_km": 35 }
+    ]
+  },
+
+  "crops": [
+    {
+      "crop_name": "Wheat",
+      "growth_profile": {
+        "season": ["April"],
+        "duration_days": 120,
+        "water_requirement": "medium"
+      },
+      "requirements": {
+        "temperature_range": { "min": 10, "max": 30 },
+        "rainfall_requirement_mm": 50,
+        "humidity_range": { "min": 30, "max": 60 },
+        "suitable_soil": ["alluvial soil"],
+        "land_type": ["irrigated"]
+      },
+      "market_data": {
+        "avg_price_per_quintal": 2200,
+        "price_trend": "stable",
+        "expected_boom_month": "April"
+      },
+      "ai_predictions": {
+        "yield_prediction_ton_per_hectare": 4.7,
+        "risk_level": "low",
+        "recommended": true,
+        "reasoning": "ideal dry conditions for wheat harvesting season",
+        "score": 0.93,
+        "match_factors": {
+          "temperature_match": 0.9,
+          "rainfall_match": 0.8,
+          "humidity_match": 0.9,
+          "soil_match": 1,
+          "water_match": 0.85,
+          "land_match": 1
+        }
+      }
+    }
+  ],
+
+  "ai_region_insights": {
+    "top_10_best_crops": [
+      { "crop_name": "Wheat", "score": 0.93 },
+      { "crop_name": "Paddy", "score": 0.9 },
+      { "crop_name": "Basmati Rice", "score": 0.88 }
+    ],
+    "best_crop_for_april": "Wheat",
+    "alternative_crops": ["Paddy", "Basmati Rice"],
+    "climate_risk_next_15_days": "medium",
+    "summary": "Dry and warming climate supports wheat harvesting, with moderate heat stress and irrigation dependency.",
+    "decision_basis": {
+      "based_on": "predicted_next_15_days",
+      "prediction_date": "2026-04-15",
+      "key_factors": [
+        "temperature trend",
+        "rainfall prediction",
+        "soil compatibility",
+        "water availability",
+        "market demand"
+      ]
+    }
+  }
+}

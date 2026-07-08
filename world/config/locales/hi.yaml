@@ -1,0 +1,11 @@
+meta: {name: Hindi, rtl: false, decimal: ".", thousands: ",", grouping: indian, currency_symbol_pos: before}
+messages:
+  greeting: "नमस्ते {name}"
+  advisory.irrigate: "आज सिंचाई करें: {amount} {unit} पानी दें।"
+  advisory.irrigate_half: "आज आधी सिंचाई करें।"
+  advisory.no_irrigation: "आज सिंचाई की आवश्यकता नहीं है।"
+  advisory.disease_risk: "रोग का खतरा {level} है।"
+  advisory.sell: "{crop} बेचने का अच्छा समय, दाम {price}।"
+  advisory.hold: "{crop} रोकें — दाम कम हैं।"
+  scheme.available: "आप पात्र हो सकते हैं: {schemes}।"
+  policy.blocked: "यह कार्य यहाँ अनुमत नहीं है: {reason}।"

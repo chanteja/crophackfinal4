@@ -1,0 +1,178 @@
+{
+  "region": {
+    "place_name": "Lakhimpur Kheri",
+    "region_name": "Uttar Pradesh",
+
+    "land_details": {
+      "soil_type": "alluvial soil, silty loam",
+      "land_type": "irrigated",
+      "water_availability": "very high",
+      "ground_water_reserves": "very high"
+    },
+
+    "climate_profile": {
+      "month": "April 2026",
+      "temperature": {
+        "avg_min": 21,
+        "avg_max": 34
+      },
+      "humidity_range": {
+        "min": 45,
+        "max": 85
+      },
+      "avg_rainfall_mm": 60,
+      "climate_type": "humid-subtropical"
+    }
+  },
+
+  "prediction_context": {
+    "prediction_date": "2026-04-15",
+    "data_used_range": {
+      "start": "2026-04-01",
+      "end": "2026-04-15"
+    },
+    "prediction_range": {
+      "start": "2026-04-16",
+      "end": "2026-04-30"
+    },
+    "model_type": "time-series forecasting",
+    "method": "trained on April 1–15 → predicts April 16–30"
+  },
+
+  "april_climate_data": {
+    "observed_first_15_days": [
+      { "date": "2026-04-01", "temperature": 26, "humidity": 65, "condition": "cloudy", "rainfall_mm": 2 },
+      { "date": "2026-04-02", "temperature": 27, "humidity": 62, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-03", "temperature": 28, "humidity": 60, "condition": "cloudy", "rainfall_mm": 1 },
+      { "date": "2026-04-04", "temperature": 29, "humidity": 58, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-05", "temperature": 30, "humidity": 55, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-06", "temperature": 28, "humidity": 70, "condition": "cloudy", "rainfall_mm": 4 },
+      { "date": "2026-04-07", "temperature": 29, "humidity": 65, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-08", "temperature": 30, "humidity": 60, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-09", "temperature": 27, "humidity": 75, "condition": "rainy", "rainfall_mm": 12 },
+      { "date": "2026-04-10", "temperature": 26, "humidity": 72, "condition": "cloudy", "rainfall_mm": 6 },
+      { "date": "2026-04-11", "temperature": 28, "humidity": 65, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-12", "temperature": 29, "humidity": 60, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-13", "temperature": 28, "humidity": 70, "condition": "cloudy", "rainfall_mm": 5 },
+      { "date": "2026-04-14", "temperature": 30, "humidity": 58, "condition": "sunny", "rainfall_mm": 0 },
+      { "date": "2026-04-15", "temperature": 32, "humidity": 55, "condition": "sunny", "rainfall_mm": 0 }
+    ],
+
+    "predicted_next_15_days": [
+      { "date": "2026-04-16", "predicted_temperature": 32, "predicted_humidity": 60, "predicted_condition": "cloudy", "predicted_rainfall_mm": 2, "confidence_score": 0.9 },
+      { "date": "2026-04-17", "predicted_temperature": 33, "predicted_humidity": 58, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.9 },
+      { "date": "2026-04-18", "predicted_temperature": 34, "predicted_humidity": 55, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.88 },
+      { "date": "2026-04-19", "predicted_temperature": 34, "predicted_humidity": 52, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.88 },
+      { "date": "2026-04-20", "predicted_temperature": 34, "predicted_humidity": 50, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.87 },
+      { "date": "2026-04-21", "predicted_temperature": 33, "predicted_humidity": 65, "predicted_condition": "cloudy", "predicted_rainfall_mm": 5, "confidence_score": 0.85 },
+      { "date": "2026-04-22", "predicted_temperature": 32, "predicted_humidity": 70, "predicted_condition": "cloudy", "predicted_rainfall_mm": 6, "confidence_score": 0.85 },
+      { "date": "2026-04-23", "predicted_temperature": 31, "predicted_humidity": 80, "predicted_condition": "rainy", "predicted_rainfall_mm": 15, "confidence_score": 0.83 },
+      { "date": "2026-04-24", "predicted_temperature": 30, "predicted_humidity": 85, "predicted_condition": "rainy", "predicted_rainfall_mm": 16, "confidence_score": 0.82 },
+      { "date": "2026-04-25", "predicted_temperature": 29, "predicted_humidity": 88, "predicted_condition": "rainy", "predicted_rainfall_mm": 14, "confidence_score": 0.8 },
+      { "date": "2026-04-26", "predicted_temperature": 30, "predicted_humidity": 82, "predicted_condition": "cloudy", "predicted_rainfall_mm": 7, "confidence_score": 0.82 },
+      { "date": "2026-04-27", "predicted_temperature": 31, "predicted_humidity": 75, "predicted_condition": "cloudy", "predicted_rainfall_mm": 4, "confidence_score": 0.84 },
+      { "date": "2026-04-28", "predicted_temperature": 32, "predicted_humidity": 70, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.86 },
+      { "date": "2026-04-29", "predicted_temperature": 33, "predicted_humidity": 65, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.87 },
+      { "date": "2026-04-30", "predicted_temperature": 34, "predicted_humidity": 60, "predicted_condition": "sunny", "predicted_rainfall_mm": 0, "confidence_score": 0.88 }
+    ],
+
+    "future_summary": {
+      "avg_temperature": 32,
+      "avg_humidity": 68,
+      "total_rainfall_mm": 69,
+      "dominant_condition": "rainy"
+    },
+
+    "derived_features": {
+      "temperature_trend": "stable",
+      "humidity_trend": "increasing",
+      "rainfall_pattern": "high",
+      "heatwave_risk": "very low",
+      "drought_risk": "very low"
+    }
+  },
+
+  "reports": {
+    "temperature_report": {
+      "trend": "stable",
+      "peak_expected": 34
+    },
+    "rain_report": {
+      "expected_total_mm": 69,
+      "rainfall_pattern": "high"
+    },
+    "weather_report": {
+      "dominant_condition": "rainy",
+      "extreme_alerts": ["waterlogging risk"]
+    },
+    "market_report": {
+      "overall_trend": "bullish",
+      "demand_crops": ["sugarcane", "rice", "wheat"]
+    },
+    "market_locations": [
+      { "market_name": "Lakhimpur Kheri Mandi", "distance_km": 5 },
+      { "market_name": "Gola Gokarannath Market", "distance_km": 35 }
+    ]
+  },
+
+  "crops": [
+    {
+      "crop_name": "Sugarcane",
+      "growth_profile": {
+        "season": ["April", "May"],
+        "duration_days": 300,
+        "water_requirement": "very high"
+      },
+      "requirements": {
+        "temperature_range": { "min": 20, "max": 35 },
+        "rainfall_requirement_mm": 140,
+        "humidity_range": { "min": 50, "max": 90 },
+        "suitable_soil": ["alluvial soil", "silty loam"],
+        "land_type": ["irrigated"]
+      },
+      "market_data": {
+        "avg_price_per_quintal": 370,
+        "price_trend": "increasing",
+        "expected_boom_month": "October"
+      },
+      "ai_predictions": {
+        "yield_prediction_ton_per_hectare": 82,
+        "risk_level": "low",
+        "recommended": true,
+        "reasoning": "very high water availability and humidity make it ideal",
+        "score": 0.99,
+        "match_factors": {
+          "temperature_match": 0.95,
+          "rainfall_match": 0.95,
+          "humidity_match": 1,
+          "soil_match": 1,
+          "water_match": 1,
+          "land_match": 1
+        }
+      }
+    }
+  ],
+
+  "ai_region_insights": {
+    "top_10_best_crops": [
+      { "crop_name": "Sugarcane", "score": 0.99 },
+      { "crop_name": "Rice", "score": 0.95 },
+      { "crop_name": "Wheat", "score": 0.9 }
+    ],
+    "best_crop_for_april": "Sugarcane",
+    "alternative_crops": ["Rice", "Wheat"],
+    "climate_risk_next_15_days": "very low",
+    "summary": "Terai region with extremely high water availability makes it one of the best zones for sugarcane and rice cultivation.",
+    "decision_basis": {
+      "based_on": "predicted_next_15_days",
+      "prediction_date": "2026-04-15",
+      "key_factors": [
+        "temperature trend",
+        "rainfall prediction",
+        "soil compatibility",
+        "water availability",
+        "market demand"
+      ]
+    }
+  }
+}

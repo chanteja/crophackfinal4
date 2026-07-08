@@ -1,0 +1,140 @@
+# Crop Ontology — canonical crops with multilingual aliases + physics mapping.
+# Add a crop = add an entry here (no code change). physics_key maps to
+# intelligence.physics.KC; unknown crops fall back to a climate/category default.
+crops:
+  rice:
+    scientific: Oryza sativa
+    family: Poaceae
+    category: cereal
+    physics_key: Rice
+    stages: [nursery, tillering, panicle, flowering, maturity]
+    aliases: {en: [rice, paddy], hi: [dhan, chawal], te: [vari, biyyam],
+              es: [arroz], fr: [riz], pt: [arroz], zh: [shuidao], ar: [aruz],
+              sw: [mchele], id: [padi, beras]}
+  wheat:
+    scientific: Triticum aestivum
+    family: Poaceae
+    category: cereal
+    physics_key: Wheat
+    stages: [crown_root, tillering, jointing, flowering, grain_fill]
+    aliases: {en: [wheat], hi: [gehu, gehun], es: [trigo], fr: [ble], pt: [trigo],
+              zh: [xiaomai], ar: [qamh], ru: [pshenitsa]}
+  maize:
+    scientific: Zea mays
+    family: Poaceae
+    category: cereal
+    physics_key: Maize
+    stages: [emergence, vegetative, tasseling, silking, maturity]
+    aliases: {en: [maize, corn], hi: [makka, bhutta], es: [maiz], fr: [mais],
+              pt: [milho], zh: [yumi], sw: [mahindi]}
+  cotton:
+    scientific: Gossypium hirsutum
+    family: Malvaceae
+    category: fibre
+    physics_key: Cotton
+    stages: [emergence, squaring, flowering, boll, maturity]
+    aliases: {en: [cotton], hi: [kapas], te: [patti], es: [algodon], fr: [coton],
+              pt: [algodao], zh: [mianhua]}
+  sugarcane:
+    scientific: Saccharum officinarum
+    family: Poaceae
+    category: sugar
+    physics_key: Sugarcane
+    stages: [germination, tillering, grand_growth, maturity]
+    aliases: {en: [sugarcane, cane], hi: [ganna], es: [cana de azucar],
+              pt: [cana], fr: [canne a sucre]}
+  soybean:
+    scientific: Glycine max
+    family: Fabaceae
+    category: legume
+    physics_key: Soybean
+    stages: [emergence, vegetative, flowering, pod_fill, maturity]
+    aliases: {en: [soybean, soya], hi: [soyabean], es: [soja], pt: [soja],
+              fr: [soja], zh: [dadou]}
+  potato:
+    scientific: Solanum tuberosum
+    family: Solanaceae
+    category: vegetable
+    physics_key: Potato
+    stages: [sprout, vegetative, tuber_init, bulking, maturity]
+    aliases: {en: [potato], hi: [aloo], es: [papa, patata], fr: [pomme de terre],
+              pt: [batata], zh: [tudou], ru: [kartofel]}
+  tomato:
+    scientific: Solanum lycopersicum
+    family: Solanaceae
+    category: vegetable
+    physics_key: Tomato
+    stages: [seedling, vegetative, flowering, fruit_set, ripening]
+    aliases: {en: [tomato], hi: [tamatar], es: [tomate], fr: [tomate], pt: [tomate]}
+  onion:
+    scientific: Allium cepa
+    family: Amaryllidaceae
+    category: vegetable
+    physics_key: Onion
+    stages: [establishment, vegetative, bulbing, maturity]
+    aliases: {en: [onion], hi: [pyaz], es: [cebolla], fr: [oignon], pt: [cebola]}
+  groundnut:
+    scientific: Arachis hypogaea
+    family: Fabaceae
+    category: legume
+    physics_key: Groundnut
+    stages: [emergence, vegetative, pegging, pod_fill, maturity]
+    aliases: {en: [groundnut, peanut], hi: [mungfali], es: [mani, cacahuete],
+              pt: [amendoim], zh: [huasheng]}
+  sorghum:
+    scientific: Sorghum bicolor
+    family: Poaceae
+    category: cereal
+    physics_key: Jowar
+    stages: [emergence, vegetative, boot, flowering, grain_fill]
+    aliases: {en: [sorghum], hi: [jowar, jwar], es: [sorgo], sw: [mtama],
+              pt: [sorgo]}
+  pearl_millet:
+    scientific: Pennisetum glaucum
+    family: Poaceae
+    category: cereal
+    physics_key: Bajra
+    stages: [emergence, tillering, flowering, grain_fill]
+    aliases: {en: [pearl millet, bulrush millet], hi: [bajra], sw: [uwele]}
+  mustard:
+    scientific: Brassica juncea
+    family: Brassicaceae
+    category: oilseed
+    physics_key: Mustard
+    stages: [rosette, bolting, flowering, siliqua]
+    aliases: {en: [mustard, rapeseed], hi: [sarson], zh: [jiecai]}
+  chickpea:
+    scientific: Cicer arietinum
+    family: Fabaceae
+    category: legume
+    physics_key: Soybean
+    stages: [emergence, vegetative, flowering, pod_fill, maturity]
+    aliases: {en: [chickpea, gram, garbanzo], hi: [chana], es: [garbanzo]}
+  barley:
+    scientific: Hordeum vulgare
+    family: Poaceae
+    category: cereal
+    physics_key: Wheat
+    stages: [tillering, jointing, heading, grain_fill]
+    aliases: {en: [barley], hi: [jau], es: [cebada], fr: [orge], ru: [yachmen]}
+  coffee:
+    scientific: Coffea arabica
+    family: Rubiaceae
+    category: plantation
+    physics_key: Sugarcane
+    stages: [vegetative, flowering, berry, ripening]
+    aliases: {en: [coffee], es: [cafe], pt: [cafe], sw: [kahawa], am: [buna]}
+  banana:
+    scientific: Musa acuminata
+    family: Musaceae
+    category: fruit
+    physics_key: Sugarcane
+    stages: [vegetative, flowering, bunch, maturity]
+    aliases: {en: [banana, plantain], hi: [kela], es: [banana, platano], sw: [ndizi]}
+  cassava:
+    scientific: Manihot esculenta
+    family: Euphorbiaceae
+    category: root
+    physics_key: Potato
+    stages: [establishment, vegetative, bulking, maturity]
+    aliases: {en: [cassava, manioc, yuca], pt: [mandioca], sw: [muhogo], es: [yuca]}
